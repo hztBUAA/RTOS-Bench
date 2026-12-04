@@ -1,0 +1,120 @@
+{
+  "schema": "rtbench.functional.v1",
+  "board": "东土-香橙派",
+  "board_model": "Orange-Pi5",
+  "os_name": "Intewell",
+  "arch": "aarch64",
+  "device": "192.168.137.60",
+  "history_id": 47675,
+  "doc_count": 1040,
+  "status": "partial",
+  "total": 1555,
+  "pass": 859,
+  "fail": 696,
+  "overall_pass_rate": 0.552412,
+  "categories": {
+    "信号类": {
+      "total": 593,
+      "pass": 269,
+      "fail": 324
+    },
+    "线程类": {
+      "total": 346,
+      "pass": 240,
+      "fail": 106
+    },
+    "消息队列类": {
+      "total": 138,
+      "pass": 104,
+      "fail": 34
+    },
+    "时间类": {
+      "total": 123,
+      "pass": 83,
+      "fail": 40
+    },
+    "内存管理类": {
+      "total": 90,
+      "pass": 5,
+      "fail": 85
+    },
+    "信号量类": {
+      "total": 79,
+      "pass": 66,
+      "fail": 13
+    },
+    "文件系统类": {
+      "total": 46,
+      "pass": 10,
+      "fail": 36
+    },
+    "数学与字符类": {
+      "total": 32,
+      "pass": 31,
+      "fail": 1
+    },
+    "字符串类": {
+      "total": 28,
+      "pass": 27,
+      "fail": 1
+    },
+    "标准 I/O 类": {
+      "total": 28,
+      "pass": 20,
+      "fail": 8
+    },
+    "网络类": {
+      "total": 25,
+      "pass": 0,
+      "fail": 25
+    },
+    "进程与系统类": {
+      "total": 17,
+      "pass": 4,
+      "fail": 13
+    },
+    "终端控制类": {
+      "total": 10,
+      "pass": 0,
+      "fail": 10
+    }
+  },
+  "source": "rtos_func_v1",
+  "generated_at": "2026-12-04T17:57:31",
+  "note": "ES 1040 条，缺失 515 条按 fail",
+  "groups": {
+    "memory": {
+      "label": "内存",
+      "total": 90,
+      "pass": 5,
+      "fail": 85,
+      "pass_rate": 0.05555555555555555,
+      "weight": 0.25
+    },
+    "filesystem": {
+      "label": "文件系统",
+      "total": 74,
+      "pass": 30,
+      "fail": 44,
+      "pass_rate": 0.40540540540540543,
+      "weight": 0.25
+    },
+    "network": {
+      "label": "网络",
+      "total": 25,
+      "pass": 0,
+      "fail": 25,
+      "pass_rate": 0.0,
+      "weight": 0.25
+    },
+    "interface": {
+      "label": "接口兼容性",
+      "total": 1366,
+      "pass": 824,
+      "fail": 542,
+      "pass_rate": 0.6032210834553441,
+      "weight": 0.25
+    }
+  },
+  "f_score": 26.6046
+}

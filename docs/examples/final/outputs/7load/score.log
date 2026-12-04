@@ -1,0 +1,30 @@
+生成时间: 2026-12-04T18:19:42
+RTOS-Bench 算分日志
+版本: 7load
+SSOT: docs/examples/final/ssot/7load
+Scored: docs/examples/final/scored/7load
+Output: docs/examples/final/outputs/7load
+基础功能目录: docs/examples/final/functional/7load
+[1/4] 加载基础功能 F 数据: complete=2, partial=6, missing=10
+基础功能口径: 4 大类各 0.25; 按 ES 用例通过率计算; 缺失用例按 fail
+[2/4] 计算 RT/T/P/F 和总分:
+OneOS-哪吒 / OneOS: F=75.50 (functional_partial) RT=97.50 T=90.30 P=88.93 总分=89.36 | ES 1521 条，缺失 34 条按 fail
+OneOS-飞腾 / OneOS: F=0.00 (functional_missing) RT=93.46 T=91.31 P=60.90 总分=70.65
+OneOS-香橙派 / OneOS: F=0.00 (functional_missing) RT=92.82 T=90.45 P=83.95 总分=72.42
+OneOS-龙芯 / OneOS: F=0.00 (functional_missing) RT=81.66 T=75.17 P=82.39 总分=62.80
+Phytium-Pi / RT-Thread: F=0.00 (functional_missing) RT=91.03 T=89.40 P=75.13 总分=70.58
+Phytium-Pi / openEuler/Linux: F=0.00 (functional_missing) RT=91.92 T=94.94 P=83.35 总分=73.89
+Orange-Pi5 / openEuler/Linux: F=98.20 (functional_partial) RT=93.31 T=94.21 P=95.57 总分=94.87 | ES 1552 条，缺失 3 条按 fail
+东土-工控机 / intewell: F=0.00 (functional_missing) RT=96.11 T=92.55 P=34.57 总分=69.31
+东土-飞腾 / intewell: F=0.00 (functional_missing) RT=93.08 T=65.88 P=68.53 总分=61.13
+东土-香橙派 / intewell: F=26.60 (functional_partial) RT=85.83 T=89.89 P=85.32 总分=75.56 | ES 1040 条，缺失 515 条按 fail
+翼辉-哪吒 / SylixOS: F=0.00 (functional_missing) RT=98.08 T=93.42 P=97.40 总分=76.53
+翼辉-飞腾 / SylixOS: F=7.94 (functional_partial) RT=93.16 T=90.93 P=69.51 总分=72.86 | ES 仅 1553 条，数据异常；缺失 2 条按 fail
+翼辉-香橙派 / SylixOS: F=31.17 (functional_partial) RT=95.90 T=89.98 P=85.69 总分=79.57 | 完整批待补；当前仅有 160 条/批，缺失按 fail
+翼辉-龙芯 / SylixOS: F=95.43 (functional) RT=90.00 T=80.00 P=80.00 总分=86.09 | ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认
+翼辉工控机 / SylixOS: F=97.06 (functional) RT=98.22 T=93.42 P=61.64 总分=92.41
+锐华-飞腾派（ReWorks 6.1.1 / ARM aarch64 / 4核@2000MHz） / rede: F=0.00 (functional_missing) RT=95.00 T=91.80 P=57.51 总分=70.97
+锐华-香橙派（ReWorks 6.1.1 / RK3588 / 8核@2400MHz） / rede: F=56.20 (functional_partial) RT=94.79 T=87.15 P=83.51 总分=82.88 | ES 1086 条，缺失 469 条按 fail
+锐华-龙芯派（ReWorks 6.1.1 / LoongArch / 2核@1000MHz） / rede: F=0.00 (functional_missing) RT=90.95 T=85.42 P=79.54 总分=69.40
+[3/4] 生成报告、CSV、Excel:
+[4/4] 输出完成: docs/examples/final/outputs/7load/display_7load.xlsx

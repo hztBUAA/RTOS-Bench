@@ -61,9 +61,9 @@ python3 tools/pipeline.py \
 - `scored/7load/*.scores.json`
 - `outputs/7load/scores.csv`
 - `outputs/7load/reports/*.md`、`*.docx`
-- `outputs/7load/display_7load.xlsx`
+- `outputs/7load/display_7load.xlsx`（含 `基准测试结果`、`单核和多核实时性能结果`、`分数表` 三个页签）
 
-7 负载把 `7load` 换成 `7load`。
+9 负载已下线。当前只维护 7 负载。
 
 ## 更新流程（给同学）
 

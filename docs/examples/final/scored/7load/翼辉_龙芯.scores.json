@@ -15,13 +15,126 @@
     "RT": 90.0,
     "T": 80.0,
     "P": 80.0,
-    "F": 60.0,
-    "total": 79.0,
+    "F": 95.4288,
+    "total": 86.0858,
     "categories": {
       "realtime_control": 80.0,
       "perception": 80.0,
       "communication": 80.0,
       "monitoring": 80.0
+    }
+  },
+  "function": {
+    "score": 95.4288,
+    "source": "functional",
+    "status": "complete",
+    "note": "ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认",
+    "device": "192.168.137.207",
+    "history_id": 50547,
+    "total": 1555,
+    "pass": 1507,
+    "fail": 48,
+    "overall_pass_rate": 0.969132,
+    "groups": {
+      "memory": {
+        "label": "内存",
+        "total": 90,
+        "pass": 77,
+        "fail": 13,
+        "pass_rate": 0.8555555555555555,
+        "weight": 0.25
+      },
+      "filesystem": {
+        "label": "文件系统",
+        "total": 74,
+        "pass": 73,
+        "fail": 1,
+        "pass_rate": 0.9864864864864865,
+        "weight": 0.25
+      },
+      "network": {
+        "label": "网络",
+        "total": 25,
+        "pass": 25,
+        "fail": 0,
+        "pass_rate": 1.0,
+        "weight": 0.25
+      },
+      "interface": {
+        "label": "接口兼容性",
+        "total": 1366,
+        "pass": 1332,
+        "fail": 34,
+        "pass_rate": 0.9751098096632503,
+        "weight": 0.25
+      }
+    },
+    "categories": {
+      "信号类": {
+        "total": 593,
+        "pass": 589,
+        "fail": 4
+      },
+      "线程类": {
+        "total": 346,
+        "pass": 342,
+        "fail": 4
+      },
+      "消息队列类": {
+        "total": 138,
+        "pass": 127,
+        "fail": 11
+      },
+      "时间类": {
+        "total": 123,
+        "pass": 113,
+        "fail": 10
+      },
+      "内存管理类": {
+        "total": 90,
+        "pass": 77,
+        "fail": 13
+      },
+      "信号量类": {
+        "total": 79,
+        "pass": 76,
+        "fail": 3
+      },
+      "文件系统类": {
+        "total": 46,
+        "pass": 45,
+        "fail": 1
+      },
+      "数学与字符类": {
+        "total": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "字符串类": {
+        "total": 28,
+        "pass": 28,
+        "fail": 0
+      },
+      "标准 I/O 类": {
+        "total": 28,
+        "pass": 28,
+        "fail": 0
+      },
+      "网络类": {
+        "total": 25,
+        "pass": 25,
+        "fail": 0
+      },
+      "进程与系统类": {
+        "total": 17,
+        "pass": 15,
+        "fail": 2
+      },
+      "终端控制类": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0
+      }
     }
   }
 }

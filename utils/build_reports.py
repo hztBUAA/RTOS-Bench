@@ -2,7 +2,7 @@
 """从结果展示表生成 SSOT JSON 与自然语言描述（markdown + docx）。
 
 用法：
-  python3 utils/build_reports.py <结果展示表.xlsx> --workloads 9 -o reports/9load
+  python3 utils/build_reports.py <结果展示表.xlsx> --workloads 7 -o reports/7load
 """
 
 import argparse
@@ -236,7 +236,7 @@ def safe_name(name):
 def main():
     parser = argparse.ArgumentParser(description="生成 SSOT JSON 与自然语言描述")
     parser.add_argument("excel")
-    parser.add_argument("--workloads", type=int, choices=[7, 9], default=9)
+    parser.add_argument("--workloads", type=int, choices=[7], default=7)
     parser.add_argument("-o", "--out-dir", default="reports")
     parser.add_argument("--scores-json", default=None)
     args = parser.parse_args()
