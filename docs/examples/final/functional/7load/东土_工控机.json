@@ -1,0 +1,120 @@
+{
+  "schema": "rtbench.functional.v1",
+  "board": "东土-工控机",
+  "board_model": "MIC-7700",
+  "os_name": "Intewell",
+  "arch": "x86_64",
+  "device": null,
+  "history_id": null,
+  "doc_count": 0,
+  "status": "missing",
+  "total": 1555,
+  "pass": 0,
+  "fail": 1555,
+  "overall_pass_rate": 0.0,
+  "categories": {
+    "信号类": {
+      "total": 593,
+      "pass": 0,
+      "fail": 593
+    },
+    "线程类": {
+      "total": 346,
+      "pass": 0,
+      "fail": 346
+    },
+    "消息队列类": {
+      "total": 138,
+      "pass": 0,
+      "fail": 138
+    },
+    "时间类": {
+      "total": 123,
+      "pass": 0,
+      "fail": 123
+    },
+    "内存管理类": {
+      "total": 90,
+      "pass": 0,
+      "fail": 90
+    },
+    "信号量类": {
+      "total": 79,
+      "pass": 0,
+      "fail": 79
+    },
+    "文件系统类": {
+      "total": 46,
+      "pass": 0,
+      "fail": 46
+    },
+    "数学与字符类": {
+      "total": 32,
+      "pass": 0,
+      "fail": 32
+    },
+    "字符串类": {
+      "total": 28,
+      "pass": 0,
+      "fail": 28
+    },
+    "标准 I/O 类": {
+      "total": 28,
+      "pass": 0,
+      "fail": 28
+    },
+    "网络类": {
+      "total": 25,
+      "pass": 0,
+      "fail": 25
+    },
+    "进程与系统类": {
+      "total": 17,
+      "pass": 0,
+      "fail": 17
+    },
+    "终端控制类": {
+      "total": 10,
+      "pass": 0,
+      "fail": 10
+    }
+  },
+  "source": "rtos_func_v1",
+  "generated_at": "2026-12-04T17:57:31",
+  "note": "",
+  "groups": {
+    "memory": {
+      "label": "内存",
+      "total": 90,
+      "pass": 0,
+      "fail": 90,
+      "pass_rate": 0.0,
+      "weight": 0.25
+    },
+    "filesystem": {
+      "label": "文件系统",
+      "total": 74,
+      "pass": 0,
+      "fail": 74,
+      "pass_rate": 0.0,
+      "weight": 0.25
+    },
+    "network": {
+      "label": "网络",
+      "total": 25,
+      "pass": 0,
+      "fail": 25,
+      "pass_rate": 0.0,
+      "weight": 0.25
+    },
+    "interface": {
+      "label": "接口兼容性",
+      "total": 1366,
+      "pass": 0,
+      "fail": 1366,
+      "pass_rate": 0.0,
+      "weight": 0.25
+    }
+  },
+  "f_score": 0.0
+}

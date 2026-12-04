@@ -26,18 +26,11 @@ GENERIC = {"分类", "基", "性能", "功", "耗", "评", "典型", "负载", "
 BOARD_FAMILIES = ["工控机", "香橙派", "哪吒", "龙芯", "飞腾"]
 WORKLOAD_SETS = {
     7: ["pid", "fast", "icp", "modbus", "mqtt", "ewma", "cusum"],
-    9: ["pid", "ekf", "fast", "icp", "epnp", "modbus", "mqtt", "ewma", "cusum"],
 }
 CATEGORY_SETS = {
     7: {
         "realtime_control": ["pid"],
         "perception": ["fast", "icp"],
-        "communication": ["modbus", "mqtt"],
-        "monitoring": ["ewma", "cusum"],
-    },
-    9: {
-        "realtime_control": ["pid", "ekf"],
-        "perception": ["fast", "icp", "epnp"],
         "communication": ["modbus", "mqtt"],
         "monitoring": ["ewma", "cusum"],
     },
@@ -187,7 +180,7 @@ def main():
     parser = argparse.ArgumentParser(description="七负载版本总分计算")
     parser.add_argument("excel")
     parser.add_argument("-o", "--output", default=None)
-    parser.add_argument("--workloads", type=int, choices=[7, 9], default=7)
+    parser.add_argument("--workloads", type=int, choices=[7], default=7)
     args = parser.parse_args()
 
     records = parse_blocks(args.excel)

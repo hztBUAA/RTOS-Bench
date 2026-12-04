@@ -1,0 +1,200 @@
+[
+  {
+    "board": "翼辉-工控机",
+    "ssot": "翼辉工控机",
+    "os_name": "SylixOS",
+    "device": "192.168.137.203",
+    "history_id": 50561,
+    "doc_count": 1555,
+    "status": "complete",
+    "note": "",
+    "f_score": 97.0589
+  },
+  {
+    "board": "翼辉-龙芯",
+    "ssot": "翼辉_龙芯",
+    "os_name": "SylixOS",
+    "device": "192.168.137.207",
+    "history_id": 50547,
+    "doc_count": 1555,
+    "status": "complete",
+    "note": "ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认",
+    "f_score": 95.4288
+  },
+  {
+    "board": "翼辉-飞腾",
+    "ssot": "翼辉_飞腾",
+    "os_name": "SylixOS",
+    "device": "192.168.137.204",
+    "history_id": 50555,
+    "doc_count": 1553,
+    "status": "partial",
+    "note": "ES 仅 1553 条，数据异常；缺失 2 条按 fail",
+    "f_score": 7.9351
+  },
+  {
+    "board": "翼辉-香橙派",
+    "ssot": "翼辉_香橙派",
+    "os_name": "SylixOS",
+    "device": "192.168.137.201",
+    "history_id": 36229,
+    "doc_count": 160,
+    "status": "partial",
+    "note": "完整批待补；当前仅有 160 条/批，缺失按 fail",
+    "f_score": 31.1723
+  },
+  {
+    "board": "欧拉-香橙派",
+    "ssot": "openEuler_香橙派",
+    "os_name": "openEuler",
+    "device": "192.168.137.113",
+    "history_id": 47677,
+    "doc_count": 1552,
+    "status": "partial",
+    "note": "ES 1552 条，缺失 3 条按 fail",
+    "f_score": 98.2001
+  },
+  {
+    "board": "OneOS-哪吒",
+    "ssot": "OneOS_哪吒",
+    "os_name": "OneOS",
+    "device": "192.168.137.211",
+    "history_id": 47673,
+    "doc_count": 1521,
+    "status": "partial",
+    "note": "ES 1521 条，缺失 34 条按 fail",
+    "f_score": 75.5002
+  },
+  {
+    "board": "锐华-香橙派",
+    "ssot": "锐华_香橙派_ReWorks_6_1_1_RK3588_8核_2400MHz_",
+    "os_name": "ReWorks",
+    "device": "192.168.137.212",
+    "history_id": 47676,
+    "doc_count": 1086,
+    "status": "partial",
+    "note": "ES 1086 条，缺失 469 条按 fail",
+    "f_score": 56.1954
+  },
+  {
+    "board": "东土-香橙派",
+    "ssot": "东土_香橙派",
+    "os_name": "Intewell",
+    "device": "192.168.137.60",
+    "history_id": 47675,
+    "doc_count": 1040,
+    "status": "partial",
+    "note": "ES 1040 条，缺失 515 条按 fail",
+    "f_score": 26.6046
+  },
+  {
+    "board": "翼辉-哪吒",
+    "ssot": "翼辉_哪吒",
+    "os_name": "SylixOS",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "东土-工控机",
+    "ssot": "东土_工控机",
+    "os_name": "Intewell",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "东土-飞腾",
+    "ssot": "东土_飞腾",
+    "os_name": "Intewell",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "锐华-飞腾",
+    "ssot": "锐华_飞腾派_ReWorks_6_1_1_ARM_aarch64_4核_2000MHz_",
+    "os_name": "ReWorks",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "锐华-龙芯",
+    "ssot": "锐华_龙芯派_ReWorks_6_1_1_LoongArch_2核_1000MHz_",
+    "os_name": "ReWorks",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "OneOS-飞腾",
+    "ssot": "OneOS_飞腾",
+    "os_name": "OneOS",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "OneOS-香橙派",
+    "ssot": "OneOS_香橙派",
+    "os_name": "OneOS",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "OneOS-龙芯",
+    "ssot": "OneOS_龙芯",
+    "os_name": "OneOS",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "RTT-飞腾",
+    "ssot": "RTT_飞腾",
+    "os_name": "RT-Thread",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  },
+  {
+    "board": "欧拉-飞腾",
+    "ssot": "openEuler_飞腾",
+    "os_name": "openEuler",
+    "device": null,
+    "history_id": null,
+    "doc_count": 0,
+    "status": "missing",
+    "note": "",
+    "f_score": 0.0
+  }
+]

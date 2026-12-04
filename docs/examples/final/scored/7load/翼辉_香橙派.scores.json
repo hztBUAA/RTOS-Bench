@@ -10,18 +10,131 @@
     "baseline": "LS2K1000LA/SylixOS"
   },
   "scores": {
-    "base_rt": 91.80573281930135,
+    "base_rt": 91.80573281930138,
     "sched": 100.0,
-    "RT": 95.90286640965067,
+    "RT": 95.9028664096507,
     "T": 89.97983454347994,
     "P": 85.68690854584555,
-    "F": 60.0,
-    "total": 85.33148459487174,
+    "F": 31.1723,
+    "total": 79.5659,
     "categories": {
       "realtime_control": 92.08352157948757,
       "perception": 92.05489554164105,
       "communication": 80.0007046518229,
       "monitoring": 95.78021640096826
+    }
+  },
+  "function": {
+    "score": 31.1723,
+    "source": "functional_partial",
+    "status": "partial",
+    "note": "完整批待补；当前仅有 160 条/批，缺失按 fail",
+    "device": "192.168.137.201",
+    "history_id": 36229,
+    "total": 1555,
+    "pass": 154,
+    "fail": 1401,
+    "overall_pass_rate": 0.099035,
+    "groups": {
+      "memory": {
+        "label": "内存",
+        "total": 90,
+        "pass": 0,
+        "fail": 90,
+        "pass_rate": 0.0,
+        "weight": 0.25
+      },
+      "filesystem": {
+        "label": "文件系统",
+        "total": 74,
+        "pass": 15,
+        "fail": 59,
+        "pass_rate": 0.20270270270270271,
+        "weight": 0.25
+      },
+      "network": {
+        "label": "网络",
+        "total": 25,
+        "pass": 24,
+        "fail": 1,
+        "pass_rate": 0.96,
+        "weight": 0.25
+      },
+      "interface": {
+        "label": "接口兼容性",
+        "total": 1366,
+        "pass": 115,
+        "fail": 1251,
+        "pass_rate": 0.0841874084919473,
+        "weight": 0.25
+      }
+    },
+    "categories": {
+      "信号类": {
+        "total": 593,
+        "pass": 19,
+        "fail": 574
+      },
+      "线程类": {
+        "total": 346,
+        "pass": 0,
+        "fail": 346
+      },
+      "消息队列类": {
+        "total": 138,
+        "pass": 0,
+        "fail": 138
+      },
+      "时间类": {
+        "total": 123,
+        "pass": 60,
+        "fail": 63
+      },
+      "内存管理类": {
+        "total": 90,
+        "pass": 0,
+        "fail": 90
+      },
+      "信号量类": {
+        "total": 79,
+        "pass": 1,
+        "fail": 78
+      },
+      "文件系统类": {
+        "total": 46,
+        "pass": 14,
+        "fail": 32
+      },
+      "数学与字符类": {
+        "total": 32,
+        "pass": 20,
+        "fail": 12
+      },
+      "字符串类": {
+        "total": 28,
+        "pass": 9,
+        "fail": 19
+      },
+      "标准 I/O 类": {
+        "total": 28,
+        "pass": 1,
+        "fail": 27
+      },
+      "网络类": {
+        "total": 25,
+        "pass": 24,
+        "fail": 1
+      },
+      "进程与系统类": {
+        "total": 17,
+        "pass": 6,
+        "fail": 11
+      },
+      "终端控制类": {
+        "total": 10,
+        "pass": 0,
+        "fail": 10
+      }
     }
   }
 }

@@ -17,6 +17,7 @@ docs/conf/doxygen-awesome
 *.csv
 !docs/examples/final/outputs/*/scores.csv
 *.log
+!docs/examples/final/outputs/*/score.log
 
 # RT-Thread QEMU
 extern/
