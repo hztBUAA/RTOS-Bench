@@ -70,6 +70,93 @@ def load_functional(directory):
     return result
 
 
+def load_coverage(directory):
+    path = os.path.join(directory, "coverage.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return {item["ssot"]: item for item in data}
+
+
+def _log_value(value):
+    if value is None:
+        return "-"
+    if isinstance(value, float):
+        return f"{value:.4f}"
+    return str(value)
+
+
+def build_detail_section(board, os_name, result, scores, function_meta):
+    lines = [f"===== {board} / {os_name} ====="]
+    source = function_meta.get("source")
+    if not function_meta.get("groups"):
+        lines.append("F: 无 F 数据，本次不出总分")
+        lines.append(
+            f"RT={_log_value(scores.get('RT'))} T={_log_value(scores.get('T'))} "
+            f"P={_log_value(scores.get('P'))} 总分=不出总分"
+        )
+        return "\n".join(lines)
+
+    lines.append(f"F={_log_value(scores.get('F'))} source={source}")
+    if function_meta.get("note"):
+        lines.append(f"F 备注: {function_meta['note']}")
+    groups = function_meta.get("groups") or {}
+    for group_key in ("memory", "filesystem", "network", "interface"):
+        group = groups.get(group_key) or {}
+        rate = group.get("pass_rate")
+        contribution = (
+            round(rate * group.get("weight", 0.25) * 100, 4)
+            if rate is not None else None
+        )
+        lines.append(
+            f"[F/{group.get('label', group_key)}] total={_log_value(group.get('total'))} "
+            f"pass={_log_value(group.get('pass'))} fail={_log_value(group.get('fail'))} "
+            f"rate={f'{rate * 100:.2f}%' if rate is not None else '-'} "
+            f"weight={_log_value(group.get('weight'))} contribution={_log_value(contribution)}"
+        )
+
+    details = (result.get("scores") or {})
+    lines.append(
+        f"RT: base_rt={_log_value(scores.get('base_rt'))} "
+        f"sched={_log_value(scores.get('sched'))} RT={_log_value(scores.get('RT'))}"
+    )
+    rt_details = (details.get("realtime") or {}).get("details") or {}
+    for sub, items in ((rt_details.get("base_realtime") or {}).get("items") or {}).items():
+        for key, item in (items or {}).items():
+            lines.append(
+                f"[RT/{sub}] {key}: raw={_log_value(item.get('raw'))} "
+                f"baseline={_log_value(item.get('baseline'))} R={_log_value(item.get('R'))} "
+                f"S={_log_value(item.get('score'))} status={item.get('status')}"
+            )
+    sched = rt_details.get("schedulability") or {}
+    lines.append(
+        f"[RT/schedulability] average_mr={_log_value(sched.get('average_mr'))} "
+        f"S={_log_value(sched.get('score'))}"
+    )
+
+    lines.append(f"T={_log_value(scores.get('T'))}")
+    for category, info in ((details.get("workload") or {}).get("details") or {}).items():
+        lines.append(f"[T/{category}] score={_log_value(info.get('score'))}")
+        for key, item in (info.get("items") or {}).items():
+            lines.append(
+                f"  {key}: raw={_log_value(item.get('raw'))} "
+                f"baseline={_log_value(item.get('baseline'))} R={_log_value(item.get('R'))} "
+                f"S={_log_value(item.get('score'))} status={item.get('status')}"
+            )
+
+    lines.append(f"P={_log_value(scores.get('P'))}")
+    for pf, items in ((details.get("power") or {}).get("details") or {}).items():
+        for key, item in (items or {}).items():
+            lines.append(
+                f"[P/{pf}] {key}: raw={_log_value(item.get('raw'))} "
+                f"baseline={_log_value(item.get('baseline'))} R={_log_value(item.get('R'))} "
+                f"S={_log_value(item.get('score'))} status={item.get('status')}"
+            )
+    lines.append(f"总分={_log_value(scores.get('total'))}")
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description="SSOT 算分与产物生成")
     ap.add_argument("--version", required=True)
@@ -105,6 +192,7 @@ def main():
     os.makedirs(args.scored, exist_ok=True)
     os.makedirs(os.path.join(args.out, "reports"), exist_ok=True)
     functional = load_functional(args.functional)
+    coverage = load_coverage(args.functional)
     complete = sum(1 for item in functional.values() if item.get("status") == "complete")
     partial = sum(1 for item in functional.values() if item.get("status") == "partial")
     missing = sum(1 for item in functional.values() if item.get("status") == "missing")
@@ -130,6 +218,7 @@ def main():
 
         rows = []
         board_logs = []
+        detail_sections = []
         for name, (doc, converted) in sources.items():
             env = converted["env"]
             result = scorer.export_results(env["board"], env["os_name"], env["cpu_type"], conn)
@@ -158,15 +247,23 @@ def main():
                 else:
                     function_meta["source"] = "functional_missing"
             else:
+                cov = coverage.get(stem, {})
+                note = cov.get("note") or "无 F 数据，不出总分"
+                scores["F"] = None
+                scores["total"] = None
                 function_meta = {
-                    "score": scores.get("F"),
-                    "source": "placeholder_missing",
+                    "score": None,
+                    "source": "no_functional_data",
+                    "note": note,
                 }
             board_logs.append((
                 doc["env"].get("board"),
                 env["os_name"],
                 scores,
                 function_meta,
+            ))
+            detail_sections.append(build_detail_section(
+                doc["env"].get("board"), env["os_name"], result, scores, function_meta
             ))
             sidecar = {
                 "schema": "rtbench.scores.v1",
@@ -181,7 +278,7 @@ def main():
             sidecar_path = os.path.join(args.scored, name.replace(".json", ".scores.json"))
             json.dump(sidecar, open(sidecar_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-            blocks = reports.build_narrative(doc, scores)
+            blocks = reports.build_narrative(doc, scores, function_meta=function_meta)
             base = os.path.splitext(name)[0]
             open(os.path.join(args.out, "reports", base + ".md"), "w", encoding="utf-8").write(
                 reports.blocks_to_markdown(blocks))
@@ -244,6 +341,20 @@ def main():
         with open(score_log_path, "w", encoding="utf-8") as log_file:
             log_file.write(f"生成时间: {datetime.now().isoformat(timespec='seconds')}\n")
             log_file.write("\n".join(log_lines) + "\n")
+            log_file.write("\n\n详细算分过程\n")
+            log_file.write(
+                "F 四类映射: 内存=内存管理类；文件系统=文件系统类+标准 I/O 类；"
+                "网络=网络类；接口兼容性=其余 9 类\n"
+            )
+            log_file.write(
+                "F = 0.25×内存通过率 + 0.25×文件系统通过率 + "
+                "0.25×网络通过率 + 0.25×接口兼容性通过率\n"
+            )
+            log_file.write(
+                "子项得分 S = 100×R/(0.25+R)；延迟类 R=基准/实测，"
+                "带宽类 R=实测/基准，功耗类 R=基准/实测\n\n"
+            )
+            log_file.write("\n\n".join(detail_sections) + "\n")
         print(f"score log -> {score_log_path}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

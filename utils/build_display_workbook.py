@@ -223,8 +223,8 @@ def fill_score_sheet(wb, scored_dir):
             remark_parts.append(func.get("note") or "F 部分缺失按 fail")
         elif func.get("source") == "functional_missing":
             remark_parts.append(func.get("note") or "F 缺失按 fail")
-        elif func.get("source") == "placeholder_missing":
-            remark_parts.append("F 缺失")
+        elif func.get("source") == "no_functional_data":
+            remark_parts.append(func.get("note") or "无 F 数据，不出总分")
         remark = "；".join(remark_parts) or None
         ws.append([
             vendor,
@@ -324,8 +324,8 @@ def fill_functional_sheet(wb, scored_dir):
             ])
         else:
             ws.append([
-                label, os_name, "缺失", "", "", "", "", "",
-                func.get("score"), "无 F 数据",
+                label, os_name, "无 F 数据", "", "", "", "", "",
+                None, func.get("note") or "不出总分",
             ])
 
     for row in ws.iter_rows(min_row=2, max_row=ws.max_row, max_col=len(FUNCTIONAL_HEADERS)):

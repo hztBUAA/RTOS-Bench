@@ -1,30 +1,680 @@
-生成时间: 2026-12-04T18:19:42
+生成时间: 2026-12-05T14:17:47
 RTOS-Bench 算分日志
 版本: 7load
 SSOT: docs/examples/final/ssot/7load
 Scored: docs/examples/final/scored/7load
 Output: docs/examples/final/outputs/7load
 基础功能目录: docs/examples/final/functional/7load
-[1/4] 加载基础功能 F 数据: complete=2, partial=6, missing=10
+[1/4] 加载基础功能 F 数据: complete=1, partial=6, missing=0
 基础功能口径: 4 大类各 0.25; 按 ES 用例通过率计算; 缺失用例按 fail
 [2/4] 计算 RT/T/P/F 和总分:
 OneOS-哪吒 / OneOS: F=75.50 (functional_partial) RT=97.50 T=90.30 P=88.93 总分=89.36 | ES 1521 条，缺失 34 条按 fail
-OneOS-飞腾 / OneOS: F=0.00 (functional_missing) RT=93.46 T=91.31 P=60.90 总分=70.65
-OneOS-香橙派 / OneOS: F=0.00 (functional_missing) RT=92.82 T=90.45 P=83.95 总分=72.42
-OneOS-龙芯 / OneOS: F=0.00 (functional_missing) RT=81.66 T=75.17 P=82.39 总分=62.80
-Phytium-Pi / RT-Thread: F=0.00 (functional_missing) RT=91.03 T=89.40 P=75.13 总分=70.58
-Phytium-Pi / openEuler/Linux: F=0.00 (functional_missing) RT=91.92 T=94.94 P=83.35 总分=73.89
+OneOS-飞腾 / OneOS: F=- (no_functional_data) RT=93.46 T=91.31 P=60.90 总分=- | 无 F 数据，不出总分
+OneOS-香橙派 / OneOS: F=- (no_functional_data) RT=92.82 T=90.45 P=83.95 总分=- | 无 F 数据，不出总分
+OneOS-龙芯 / OneOS: F=- (no_functional_data) RT=81.66 T=75.17 P=82.39 总分=- | 无 F 数据，不出总分
+Phytium-Pi / RT-Thread: F=- (no_functional_data) RT=91.03 T=89.40 P=75.13 总分=- | 无 F 数据，不出总分
+Phytium-Pi / openEuler/Linux: F=- (no_functional_data) RT=91.92 T=94.94 P=83.35 总分=- | 无 F 数据，不出总分
 Orange-Pi5 / openEuler/Linux: F=98.20 (functional_partial) RT=93.31 T=94.21 P=95.57 总分=94.87 | ES 1552 条，缺失 3 条按 fail
-东土-工控机 / intewell: F=0.00 (functional_missing) RT=96.11 T=92.55 P=34.57 总分=69.31
-东土-飞腾 / intewell: F=0.00 (functional_missing) RT=93.08 T=65.88 P=68.53 总分=61.13
+东土-工控机 / intewell: F=- (no_functional_data) RT=96.11 T=92.55 P=34.57 总分=- | 无 F 数据，不出总分
+东土-飞腾 / intewell: F=- (no_functional_data) RT=93.08 T=65.88 P=68.53 总分=- | 无 F 数据，不出总分
 东土-香橙派 / intewell: F=26.60 (functional_partial) RT=85.83 T=89.89 P=85.32 总分=75.56 | ES 1040 条，缺失 515 条按 fail
-翼辉-哪吒 / SylixOS: F=0.00 (functional_missing) RT=98.08 T=93.42 P=97.40 总分=76.53
-翼辉-飞腾 / SylixOS: F=7.94 (functional_partial) RT=93.16 T=90.93 P=69.51 总分=72.86 | ES 仅 1553 条，数据异常；缺失 2 条按 fail
-翼辉-香橙派 / SylixOS: F=31.17 (functional_partial) RT=95.90 T=89.98 P=85.69 总分=79.57 | 完整批待补；当前仅有 160 条/批，缺失按 fail
-翼辉-龙芯 / SylixOS: F=95.43 (functional) RT=90.00 T=80.00 P=80.00 总分=86.09 | ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认
-翼辉工控机 / SylixOS: F=97.06 (functional) RT=98.22 T=93.42 P=61.64 总分=92.41
-锐华-飞腾派（ReWorks 6.1.1 / ARM aarch64 / 4核@2000MHz） / rede: F=0.00 (functional_missing) RT=95.00 T=91.80 P=57.51 总分=70.97
+翼辉-哪吒 / SylixOS: F=- (no_functional_data) RT=98.08 T=93.42 P=97.40 总分=- | 无 F 数据，不出总分
+翼辉-飞腾 / SylixOS: F=32.19 (functional_partial) RT=93.16 T=90.93 P=69.51 总分=77.71 | ES 160 条，缺失 1395 条按 fail；数据异常，待补
+翼辉-香橙派 / SylixOS: F=31.17 (functional_partial) RT=95.90 T=89.98 P=85.69 总分=79.57 | ES 160 条，缺失 1395 条按 fail；完整批待补
+翼辉-龙芯 / SylixOS: F=- (no_functional_data) RT=90.00 T=80.00 P=80.00 总分=- | ES arch=mips64/cpu=2K1000，与 LS2K1000LA/loongarch64 不匹配，不出总分
+翼辉工控机 / SylixOS: F=97.06 (functional) RT=98.22 T=93.42 P=61.64 总分=92.41 | ES 完整 1555 条
+锐华-飞腾派（ReWorks 6.1.1 / ARM aarch64 / 4核@2000MHz） / rede: F=- (no_functional_data) RT=95.00 T=91.80 P=57.51 总分=- | 无 F 数据，不出总分
 锐华-香橙派（ReWorks 6.1.1 / RK3588 / 8核@2400MHz） / rede: F=56.20 (functional_partial) RT=94.79 T=87.15 P=83.51 总分=82.88 | ES 1086 条，缺失 469 条按 fail
-锐华-龙芯派（ReWorks 6.1.1 / LoongArch / 2核@1000MHz） / rede: F=0.00 (functional_missing) RT=90.95 T=85.42 P=79.54 总分=69.40
+锐华-龙芯派（ReWorks 6.1.1 / LoongArch / 2核@1000MHz） / rede: F=- (no_functional_data) RT=90.95 T=85.42 P=79.54 总分=- | 无 F 数据，不出总分
 [3/4] 生成报告、CSV、Excel:
 [4/4] 输出完成: docs/examples/final/outputs/7load/display_7load.xlsx
+
+
+详细算分过程
+F 四类映射: 内存=内存管理类；文件系统=文件系统类+标准 I/O 类；网络=网络类；接口兼容性=其余 9 类
+F = 0.25×内存通过率 + 0.25×文件系统通过率 + 0.25×网络通过率 + 0.25×接口兼容性通过率
+子项得分 S = 100×R/(0.25+R)；延迟类 R=基准/实测，带宽类 R=实测/基准，功耗类 R=基准/实测
+
+===== OneOS-哪吒 / OneOS =====
+F=75.5002 source=functional_partial
+F 备注: ES 1521 条，缺失 34 条按 fail
+[F/内存] total=90 pass=53 fail=37 rate=58.89% weight=0.2500 contribution=14.7222
+[F/文件系统] total=74 pass=57 fail=17 rate=77.03% weight=0.2500 contribution=19.2568
+[F/网络] total=25 pass=23 fail=2 rate=92.00% weight=0.2500 contribution=23.0000
+[F/接口兼容性] total=1366 pass=1012 fail=354 rate=74.08% weight=0.2500 contribution=18.5212
+RT: base_rt=97.9725 sched=97.0238 RT=97.4981
+[RT/context_switch_latency] avg_us: raw=0.1150 baseline=2.0840 R=18.1217 S=98.6392 status=ok
+[RT/interrupt_latency] avg_us: raw=0.1700 baseline=1.0700 R=6.2941 S=96.1798 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=0.1200 baseline=2.6100 R=21.7500 S=98.8636 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=0.1100 baseline=2.4000 R=21.8182 S=98.8671 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=0.2000 baseline=6.6700 R=33.3500 S=99.2560 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=0.0600 baseline=4.2300 R=70.5000 S=99.6466 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=0.0900 baseline=4.6200 R=51.3333 S=99.5153 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=0.2000 baseline=6.4700 R=32.3500 S=99.2331 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=0.1600 baseline=1.1200 R=7.0000 S=96.5517 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=0.0700 baseline=4.3300 R=61.8571 S=99.5975 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=0.0900 baseline=4.6100 R=51.2222 S=99.5143 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=0.1700 baseline=1.0600 R=6.2353 S=96.1451 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=0.3000 baseline=1.8600 R=6.2000 S=96.1240 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=0.1400 baseline=1.1800 R=8.4286 S=97.1193 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=0.1700 baseline=1.5900 R=9.3529 S=97.3966 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.1600 baseline=1.1200 R=7.0000 S=96.5517 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=0.3000 baseline=2.1600 R=7.2000 S=96.6443 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=0.1200 baseline=1.8000 R=15.0000 S=98.3607 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.0400 baseline=1.2500 R=31.2500 S=99.2063 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=0.0400 baseline=1.1800 R=29.5000 S=99.1597 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=0.0200 baseline=0.7500 R=37.5000 S=99.3377 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=0.1700 baseline=2.0700 R=12.1765 S=97.9882 status=ok
+[RT/schedulability] average_mr=0.0298 S=97.0238
+T=90.3019
+[T/realtime_control] score=92.6330
+  pid: raw=130.0000 baseline=408.6570 R=3.1435 S=92.6330 status=ok
+[T/perception] score=92.1354
+  fast: raw=41.0000 baseline=110.6610 R=2.6990 S=91.5227 status=ok
+  icp: raw=1198.0000 baseline=3830.4500 R=3.1974 S=92.7481 status=ok
+[T/communication] score=81.4076
+  modbus: raw=9010.0000 baseline=9001.5660 R=0.9991 S=79.9850 status=ok
+  mqtt: raw=2490.0000 baseline=3003.0360 R=1.2060 S=82.8301 status=ok
+[T/monitoring] score=95.0317
+  cusum: raw=50.0000 baseline=219.2680 R=4.3854 S=94.6067 status=ok
+  ewma: raw=171.0000 baseline=898.1950 R=5.2526 S=95.4567 status=ok
+P=88.9315
+[P/static_power] power_data: raw=600.1260 baseline=4553.7350 R=7.5880 S=96.8104 status=ok
+[P/cpu_power] power_data: raw=2572.0700 baseline=3484.2950 R=1.3547 S=84.4204 status=ok
+[P/memory_power] power_data: raw=2286.5830 baseline=8955.3600 R=3.9165 S=93.9997 status=ok
+[P/file_power] power_data: raw=780.1930 baseline=804.9660 R=1.0318 S=80.4955 status=ok
+总分=89.3634
+
+===== OneOS-飞腾 / OneOS =====
+F: 无 F 数据，本次不出总分
+RT=93.4614 T=91.3079 P=60.9024 总分=不出总分
+
+===== OneOS-香橙派 / OneOS =====
+F: 无 F 数据，本次不出总分
+RT=92.8152 T=90.4485 P=83.9474 总分=不出总分
+
+===== OneOS-龙芯 / OneOS =====
+F: 无 F 数据，本次不出总分
+RT=81.6593 T=75.1677 P=82.3907 总分=不出总分
+
+===== Phytium-Pi / RT-Thread =====
+F: 无 F 数据，本次不出总分
+RT=91.0341 T=89.3988 P=75.1336 总分=不出总分
+
+===== Phytium-Pi / openEuler/Linux =====
+F: 无 F 数据，本次不出总分
+RT=91.9224 T=94.9422 P=83.3540 总分=不出总分
+
+===== Orange-Pi5 / openEuler/Linux =====
+F=98.2001 source=functional_partial
+F 备注: ES 1552 条，缺失 3 条按 fail
+[F/内存] total=90 pass=85 fail=5 rate=94.44% weight=0.2500 contribution=23.6111
+[F/文件系统] total=74 pass=73 fail=1 rate=98.65% weight=0.2500 contribution=24.6622
+[F/网络] total=25 pass=25 fail=0 rate=100.00% weight=0.2500 contribution=25.0000
+[F/接口兼容性] total=1366 pass=1362 fail=4 rate=99.71% weight=0.2500 contribution=24.9268
+RT: base_rt=86.6252 sched=100.0000 RT=93.3126
+[RT/context_switch_latency] avg_us: raw=1.3510 baseline=2.0840 R=1.5426 S=86.0535 status=ok
+[RT/interrupt_latency] avg_us: raw=0.2930 baseline=1.0700 R=3.6519 S=93.5928 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=0.0410 baseline=2.6100 R=63.6585 S=99.6088 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=0.0410 baseline=2.4000 R=58.5366 S=99.5747 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=4.8750 baseline=6.6700 R=1.3682 S=84.5508 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=0.7910 baseline=4.2300 R=5.3477 S=95.5338 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=2.3750 baseline=4.6200 R=1.9453 S=88.6118 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=4.6250 baseline=6.4700 R=1.3989 S=84.8386 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=5.6250 baseline=1.1200 R=0.1991 S=44.3345 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=0.7080 baseline=4.3300 R=6.1158 S=96.0728 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=2.1660 baseline=4.6100 R=2.1283 S=89.4885 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=5.9160 baseline=1.0600 R=0.1792 S=41.7487 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=4.7910 baseline=1.8600 R=0.3882 S=60.8290 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=1.7500 baseline=1.5900 R=0.9086 S=78.4217 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.0410 baseline=1.1200 R=27.3171 S=99.0931 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=4.3330 baseline=2.1600 R=0.4985 S=66.5999 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=5.3750 baseline=1.8000 R=0.3349 S=57.2565 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.0410 baseline=1.2500 R=30.4878 S=99.1867 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=1.7080 baseline=1.1800 R=0.6909 S=73.4287 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=5.0000 baseline=2.0700 R=0.4140 S=62.3494 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=0.5640 baseline=0.2740 R=2.0584 S=89.1700 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=0.6930 baseline=0.2860 R=2.4231 S=90.6475 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=0.6570 baseline=0.2830 R=2.3216 S=90.2783 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=1.3520 baseline=0.5510 R=2.4537 S=90.7535 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=1.1560 baseline=0.5300 R=2.1811 S=89.7167 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=1.2790 baseline=0.2990 R=4.2776 S=94.4783 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=0.3970 baseline=0.2690 R=1.4758 S=85.5143 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=0.5640 baseline=0.3020 R=1.8675 S=88.1939 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=0.7770 baseline=0.2810 R=2.7651 S=91.7085 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=0.7690 baseline=0.2890 R=2.6609 S=91.4116 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=8.8820 baseline=1.0230 R=8.6823 S=97.2012 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=14.2250 baseline=2.0400 R=6.9730 S=96.5389 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=15.6820 baseline=1.9990 R=7.8449 S=96.9116 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=16.6320 baseline=2.0090 R=8.2787 S=97.0687 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=17.1520 baseline=0.8060 R=21.2804 S=98.8389 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=32.8980 baseline=1.6350 R=20.1211 S=98.7728 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=33.0200 baseline=1.6310 R=20.2452 S=98.7802 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=32.0590 baseline=1.6320 R=19.6440 S=98.7433 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=14.9630 baseline=1.2290 R=12.1749 S=97.9879 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=20.1530 baseline=2.3780 R=8.4748 S=97.1346 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=18.7660 baseline=2.3790 R=7.8882 S=96.9281 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=18.3890 baseline=2.3740 R=7.7460 S=96.8734 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=9.1010 baseline=2.2570 R=4.0323 S=94.1621 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=22.2110 baseline=3.7600 R=5.9072 S=95.9397 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=22.1260 baseline=3.3750 R=6.5559 S=96.3267 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=21.3330 baseline=3.4090 R=6.2578 S=96.1585 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=18.1780 baseline=1.8350 R=9.9063 S=97.5385 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=31.2040 baseline=1.9120 R=16.3201 S=98.4913 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=29.8530 baseline=1.9250 R=15.5081 S=98.4135 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=30.1820 baseline=1.8090 R=16.6844 S=98.5237 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=4.4410 baseline=0.3920 R=11.3291 S=97.8409 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=10.4780 baseline=0.7410 R=14.1404 S=98.2627 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=10.2760 baseline=0.7420 R=13.8491 S=98.2268 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=10.6030 baseline=0.7420 R=14.2898 S=98.2806 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=1.6410 baseline=0.2240 R=7.3259 S=96.7001 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=1.5620 baseline=0.2310 R=6.7619 S=96.4346 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=1.6600 baseline=0.2330 R=7.1245 S=96.6099 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=1.7880 baseline=0.2220 R=8.0541 S=96.9894 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=57.0500 baseline=129.9900 R=2.2785 S=90.1128 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=36.8710 baseline=129.1590 R=3.5030 S=93.3387 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=40.3980 baseline=123.6130 R=3.0599 S=92.4469 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=41.1460 baseline=136.4770 R=3.3169 S=92.9911 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=94.2053
+[T/realtime_control] score=97.5578
+  pid: raw=40.9210 baseline=408.6570 R=9.9865 S=97.5578 status=ok
+[T/perception] score=97.4941
+  fast: raw=18.9600 baseline=110.6610 R=5.8366 S=95.8926 status=ok
+  icp: raw=139.8400 baseline=3830.4500 R=27.3917 S=99.0956 status=ok
+[T/communication] score=83.5895
+  modbus: raw=9601.2760 baseline=9001.5660 R=0.9375 S=78.9481 status=ok
+  mqtt: raw=1602.2970 baseline=3003.0360 R=1.8742 S=88.2309 status=ok
+[T/monitoring] score=98.1800
+  cusum: raw=17.2110 baseline=219.2680 R=12.7400 S=98.0754 status=ok
+  ewma: raw=62.7110 baseline=898.1950 R=14.3228 S=98.2845 status=ok
+P=95.5700
+[P/static_power] power_data: raw=1515.0850 baseline=4553.7350 R=3.0056 S=92.3209 status=ok
+[P/cpu_power] power_data: raw=451.4130 baseline=3484.2950 R=7.7186 S=96.8627 status=ok
+[P/memory_power] power_data: raw=389.7190 baseline=8955.3600 R=22.9790 S=98.9238 status=ok
+[P/file_power] power_data: raw=199.2390 baseline=804.9660 R=4.0402 S=94.1728 status=ok
+总分=94.8729
+
+===== 东土-工控机 / intewell =====
+F: 无 F 数据，本次不出总分
+RT=96.1129 T=92.5534 P=34.5726 总分=不出总分
+
+===== 东土-飞腾 / intewell =====
+F: 无 F 数据，本次不出总分
+RT=93.0817 T=65.8835 P=68.5340 总分=不出总分
+
+===== 东土-香橙派 / intewell =====
+F=26.6046 source=functional_partial
+F 备注: ES 1040 条，缺失 515 条按 fail
+[F/内存] total=90 pass=5 fail=85 rate=5.56% weight=0.2500 contribution=1.3889
+[F/文件系统] total=74 pass=30 fail=44 rate=40.54% weight=0.2500 contribution=10.1351
+[F/网络] total=25 pass=0 fail=25 rate=0.00% weight=0.2500 contribution=0.0000
+[F/接口兼容性] total=1366 pass=824 fail=542 rate=60.32% weight=0.2500 contribution=15.0805
+RT: base_rt=71.6682 sched=100.0000 RT=85.8341
+[RT/context_switch_latency] avg_us: raw=4.9780 baseline=2.0840 R=0.4186 S=62.6108 status=ok
+[RT/interrupt_latency] avg_us: raw=1.2120 baseline=1.0700 R=0.8828 S=77.9315 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=2.9580 baseline=2.6100 R=0.8824 S=77.9221 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=3.0410 baseline=2.4000 R=0.7892 S=75.9434 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=5.2500 baseline=6.6700 R=1.2705 S=83.5578 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=3.9160 baseline=4.2300 R=1.0802 S=81.2056 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=4.5830 baseline=4.6200 R=1.0081 S=80.1283 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=6.5830 baseline=6.4700 R=0.9828 S=79.7215 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=6.6250 baseline=1.1200 R=0.1691 S=40.3422 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=2.5830 baseline=4.3300 R=1.6763 S=87.0221 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=3.2080 baseline=4.6100 R=1.4370 S=85.1811 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=7.8750 baseline=1.0600 R=0.1346 S=34.9979 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=6.8750 baseline=1.8600 R=0.2705 S=51.9735 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=2.5410 baseline=1.1800 R=0.4644 S=65.0048 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=3.0830 baseline=1.5900 R=0.5157 S=67.3515 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=2.5410 baseline=1.1200 R=0.4408 S=63.8086 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=9.8750 baseline=2.1600 R=0.2187 S=46.6649 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=6.2500 baseline=1.8000 R=0.2880 S=53.5316 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=2.5000 baseline=1.2500 R=0.5000 S=66.6667 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=3.0410 baseline=1.1800 R=0.3880 S=60.8169 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=2.4160 baseline=0.7500 R=0.3104 S=55.3914 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=6.3750 baseline=2.0700 R=0.3247 S=56.4995 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=0.1400 baseline=0.2740 R=0.5109 S=67.1463 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=0.1590 baseline=0.2860 R=0.5559 S=68.9805 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=0.1590 baseline=0.2830 R=0.5618 S=69.2057 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=0.3050 baseline=0.5510 R=0.5535 S=68.8876 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=0.3050 baseline=0.5300 R=0.5755 S=69.7143 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=0.3040 baseline=0.2990 R=1.0167 S=80.2640 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=0.6130 baseline=0.2690 R=2.2788 S=90.1139 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=1.0020 baseline=0.3020 R=3.3179 S=92.9930 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=1.0000 baseline=0.2810 R=3.5587 S=93.4361 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=1.0010 baseline=0.2890 R=3.4637 S=93.2681 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=2.9330 baseline=1.0230 R=2.8671 S=91.9796 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=5.8700 baseline=2.0400 R=2.8775 S=92.0063 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=5.8620 baseline=1.9990 R=2.9325 S=92.1445 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=5.8630 baseline=2.0090 R=2.9184 S=92.1095 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=1.7280 baseline=0.8060 R=2.1439 S=89.5569 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=3.4560 baseline=1.6350 R=2.1138 S=89.4236 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=3.4560 baseline=1.6310 R=2.1189 S=89.4468 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=3.4550 baseline=1.6320 R=2.1170 S=89.4383 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=4.4740 baseline=1.2290 R=3.6404 S=93.5739 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=8.0340 baseline=2.3780 R=3.3785 S=93.1100 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=8.4330 baseline=2.3790 R=3.5448 S=93.4120 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=8.3440 baseline=2.3740 R=3.5147 S=93.3594 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=1.5400 baseline=2.2570 R=0.6823 S=73.1852 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=3.0800 baseline=3.7600 R=0.8191 S=76.6169 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=3.0800 baseline=3.3750 R=0.9126 S=78.4963 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=3.0800 baseline=3.4090 R=0.9035 S=78.3267 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=3.9520 baseline=1.8350 R=2.1537 S=89.5993 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=7.7620 baseline=1.9120 R=4.0596 S=94.1990 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=7.8120 baseline=1.9250 R=4.0582 S=94.1971 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=7.7680 baseline=1.8090 R=4.2941 S=94.4983 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=0.7510 baseline=0.3920 R=1.9158 S=88.4570 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=1.2780 baseline=0.7410 R=1.7247 S=87.3398 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=1.2750 baseline=0.7420 R=1.7183 S=87.2989 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=1.2730 baseline=0.7420 R=1.7156 S=87.2815 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=0.5460 baseline=0.2240 R=2.4375 S=90.6977 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=1.0070 baseline=0.2310 R=4.3593 S=94.5762 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=1.0090 baseline=0.2330 R=4.3305 S=94.5420 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=1.0090 baseline=0.2220 R=4.5450 S=94.7863 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=55.3380 baseline=129.9900 R=2.3490 S=90.3810 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=132.6690 baseline=129.1590 R=0.9735 S=79.5675 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=129.3680 baseline=123.6130 R=0.9555 S=79.2620 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=134.7390 baseline=136.4770 R=1.0129 S=80.2043 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=89.8919
+[T/realtime_control] score=95.7399
+  pid: raw=72.7350 baseline=408.6570 R=5.6184 S=95.7399 status=ok
+[T/perception] score=88.4873
+  fast: raw=42.9830 baseline=110.6610 R=2.5745 S=91.1490 status=ok
+  icp: raw=2530.4560 baseline=3830.4500 R=1.5137 S=85.8256 status=ok
+[T/communication] score=79.9457
+  modbus: raw=9005.9730 baseline=9001.5660 R=0.9995 S=79.9922 status=ok
+  mqtt: raw=3021.9800 baseline=3003.0360 R=0.9937 S=79.8992 status=ok
+[T/monitoring] score=95.3946
+  cusum: raw=36.2820 baseline=219.2680 R=6.0434 S=96.0276 status=ok
+  ewma: raw=198.6090 baseline=898.1950 R=4.5224 S=94.7616 status=ok
+P=85.3247
+[P/static_power] power_data: raw=1696.5710 baseline=4553.7350 R=2.6841 S=91.4794 status=ok
+[P/cpu_power] power_data: raw=970.5900 baseline=3484.2950 R=3.5899 S=93.4894 status=ok
+[P/memory_power] power_data: raw=1056.8230 baseline=8955.3600 R=8.4739 S=97.1343 status=ok
+[P/file_power] power_data: raw=2219.4790 baseline=804.9660 R=0.3627 S=59.1958 status=ok
+总分=75.5604
+
+===== 翼辉-哪吒 / SylixOS =====
+F: 无 F 数据，本次不出总分
+RT=98.0773 T=93.4216 P=97.4026 总分=不出总分
+
+===== 翼辉-飞腾 / SylixOS =====
+F=32.1906 source=functional_partial
+F 备注: ES 160 条，缺失 1395 条按 fail；数据异常，待补
+[F/内存] total=90 pass=0 fail=90 rate=0.00% weight=0.2500 contribution=0.0000
+[F/文件系统] total=74 pass=15 fail=59 rate=20.27% weight=0.2500 contribution=5.0676
+[F/网络] total=25 pass=25 fail=0 rate=100.00% weight=0.2500 contribution=25.0000
+[F/接口兼容性] total=1366 pass=116 fail=1250 rate=8.49% weight=0.2500 contribution=2.1230
+RT: base_rt=86.3173 sched=100.0000 RT=93.1586
+[RT/context_switch_latency] avg_us: raw=0.9500 baseline=2.0840 R=2.1937 S=89.7695 status=ok
+[RT/interrupt_latency] avg_us: raw=0.3360 baseline=1.0700 R=3.1845 S=92.7210 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=1.2200 baseline=2.6100 R=2.1393 S=89.5369 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=1.1000 baseline=2.4000 R=2.1818 S=89.7196 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=4.1000 baseline=6.6700 R=1.6268 S=86.6797 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=1.8800 baseline=4.2300 R=2.2500 S=90.0000 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=2.1000 baseline=4.6200 R=2.2000 S=89.7959 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=4.0800 baseline=6.4700 R=1.5858 S=86.3818 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=2.1400 baseline=1.1200 R=0.5234 S=67.6737 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=1.9000 baseline=4.3300 R=2.2789 S=90.1145 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=2.1000 baseline=4.6100 R=2.1952 S=89.7760 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=2.2000 baseline=1.0600 R=0.4818 S=65.8385 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=1.2800 baseline=1.8600 R=1.4531 S=85.3211 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=0.4800 baseline=1.1800 R=2.4583 S=90.7692 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=0.7000 baseline=1.5900 R=2.2714 S=90.0850 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.4600 baseline=1.1200 R=2.4348 S=90.6883 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=1.2200 baseline=2.1600 R=1.7705 S=87.6268 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=1.1000 baseline=1.8000 R=1.6364 S=86.7470 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.5200 baseline=1.2500 R=2.4038 S=90.5797 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=0.5600 baseline=1.1800 R=2.1071 S=89.3939 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=0.3600 baseline=0.7500 R=2.0833 S=89.2857 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=1.1400 baseline=2.0700 R=1.8158 S=87.8981 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=0.5890 baseline=0.2740 R=2.1496 S=89.5817 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=0.7050 baseline=0.2860 R=2.4650 S=90.7920 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=0.5880 baseline=0.2830 R=2.0777 S=89.2600 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=0.7620 baseline=0.5510 R=1.3829 S=84.6902 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=0.3020 baseline=0.5300 R=0.5698 S=69.5052 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=0.2240 baseline=0.2990 R=0.7492 S=74.9791 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=0.1360 baseline=0.2690 R=0.5056 S=66.9127 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=0.2280 baseline=0.3020 R=0.7550 S=75.1236 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=0.2280 baseline=0.2810 R=0.8114 S=76.4459 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=0.2320 baseline=0.2890 R=0.8028 S=76.2531 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=0.8560 baseline=1.0230 R=0.8368 S=76.9957 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=1.6810 baseline=2.0400 R=0.8240 S=76.7230 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=1.6810 baseline=1.9990 R=0.8409 S=77.0836 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=1.6810 baseline=2.0090 R=0.8367 S=76.9953 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=0.4730 baseline=0.8060 R=0.5868 S=70.1260 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=0.9500 baseline=1.6350 R=0.5810 S=69.9172 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=0.9500 baseline=1.6310 R=0.5825 S=69.9687 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=0.9500 baseline=1.6320 R=0.5821 S=69.9558 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=0.9310 baseline=1.2290 R=0.7575 S=75.1868 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=1.8610 baseline=2.3780 R=0.7826 S=75.7890 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=1.8610 baseline=2.3790 R=0.7823 S=75.7813 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=1.8610 baseline=2.3740 R=0.7839 S=75.8199 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=1.4140 baseline=2.2570 R=0.6265 S=71.4773 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=2.4540 baseline=3.7600 R=0.6527 S=72.3041 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=2.4520 baseline=3.3750 R=0.7265 S=74.3988 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=2.4510 baseline=3.4090 R=0.7190 S=74.1997 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=11.4110 baseline=1.8350 R=6.2185 S=96.1351 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=12.4840 baseline=1.9120 R=6.5293 S=96.3123 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=12.9400 baseline=1.9250 R=6.7221 S=96.4143 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=12.9710 baseline=1.8090 R=7.1703 S=96.6308 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=0.1090 baseline=0.3920 R=0.2781 S=52.6570 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=0.2180 baseline=0.7410 R=0.2942 S=54.0608 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=0.2180 baseline=0.7420 R=0.2938 S=54.0273 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=0.2180 baseline=0.7420 R=0.2938 S=54.0273 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=0.1970 baseline=0.2240 R=0.8795 S=77.8656 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=0.2870 baseline=0.2310 R=1.2424 S=83.2487 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=0.2870 baseline=0.2330 R=1.2318 S=83.1282 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=0.2870 baseline=0.2220 R=1.2928 S=83.7956 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=57.1150 baseline=129.9900 R=2.2759 S=90.1027 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=47.0390 baseline=129.1590 R=2.7458 S=91.6549 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=52.6610 baseline=123.6130 R=2.3473 S=90.3747 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=61.3480 baseline=136.4770 R=2.2246 S=89.8975 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=90.9330
+[T/realtime_control] score=95.3442
+  pid: raw=79.8220 baseline=408.6570 R=5.1196 S=95.3442 status=ok
+[T/perception] score=92.0210
+  fast: raw=29.8340 baseline=110.6610 R=3.7092 S=93.6856 status=ok
+  icp: raw=1635.2940 baseline=3830.4500 R=2.3424 S=90.3563 status=ok
+[T/communication] score=80.0007
+  modbus: raw=9000.9850 baseline=9001.5660 R=1.0001 S=80.0010 status=ok
+  mqtt: raw=3002.9600 baseline=3003.0360 R=1.0000 S=80.0004 status=ok
+[T/monitoring] score=96.3662
+  cusum: raw=51.7530 baseline=219.2680 R=4.2368 S=94.4281 status=ok
+  ewma: raw=61.9740 baseline=898.1950 R=14.4931 S=98.3043 status=ok
+P=69.5085
+[P/static_power] power_data: raw=5521.8050 baseline=4553.7350 R=0.8247 S=76.7373 status=ok
+[P/cpu_power] power_data: raw=1853.1490 baseline=3484.2950 R=1.8802 S=88.2640 status=ok
+[P/memory_power] power_data: raw=2106.8120 baseline=8955.3600 R=4.2507 S=94.4453 status=ok
+[P/file_power] power_data: raw=14102.8300 baseline=804.9660 R=0.0571 S=18.5875 status=ok
+总分=77.7098
+
+===== 翼辉-香橙派 / SylixOS =====
+F=31.1723 source=functional_partial
+F 备注: ES 160 条，缺失 1395 条按 fail；完整批待补
+[F/内存] total=90 pass=0 fail=90 rate=0.00% weight=0.2500 contribution=0.0000
+[F/文件系统] total=74 pass=15 fail=59 rate=20.27% weight=0.2500 contribution=5.0676
+[F/网络] total=25 pass=24 fail=1 rate=96.00% weight=0.2500 contribution=24.0000
+[F/接口兼容性] total=1366 pass=115 fail=1251 rate=8.42% weight=0.2500 contribution=2.1047
+RT: base_rt=91.8057 sched=100.0000 RT=95.9029
+[RT/context_switch_latency] avg_us: raw=0.7160 baseline=2.0840 R=2.9106 S=92.0901 status=ok
+[RT/interrupt_latency] avg_us: raw=0.2930 baseline=1.0700 R=3.6519 S=93.5928 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=0.8330 baseline=2.6100 R=3.1333 S=92.6107 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=0.7910 baseline=2.4000 R=3.0341 S=92.3876 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=3.1250 baseline=6.6700 R=2.1344 S=89.5152 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=1.4580 baseline=4.2300 R=2.9012 S=92.0666 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=1.6250 baseline=4.6200 R=2.8431 S=91.9174 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=3.1660 baseline=6.4700 R=2.0436 S=89.1000 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=1.6250 baseline=1.1200 R=0.6892 S=73.3825 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=1.4580 baseline=4.3300 R=2.9698 S=92.2356 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=1.5830 baseline=4.6100 R=2.9122 S=92.0941 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=1.6250 baseline=1.0600 R=0.6523 S=72.2933 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=0.9580 baseline=1.8600 R=1.9415 S=88.5925 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=0.3750 baseline=1.1800 R=3.1467 S=92.6398 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=0.5000 baseline=1.5900 R=3.1800 S=92.7114 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.3330 baseline=1.1200 R=3.3634 S=93.0812 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=0.8750 baseline=2.1600 R=2.4686 S=90.8040 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=0.8330 baseline=1.8000 R=2.1609 S=89.6303 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.3750 baseline=1.2500 R=3.3333 S=93.0233 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=0.4160 baseline=1.1800 R=2.8365 S=91.9003 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=0.2910 baseline=0.7500 R=2.5773 S=91.1577 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=0.8330 baseline=2.0700 R=2.4850 S=90.8592 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=1.1140 baseline=0.2740 R=4.0657 S=94.2072 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=1.2160 baseline=0.2860 R=4.2517 S=94.4466 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=1.2130 baseline=0.2830 R=4.2862 S=94.4888 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=2.3350 baseline=0.5510 R=4.2377 S=94.4293 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=2.3010 baseline=0.5300 R=4.3415 S=94.5552 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=2.2730 baseline=0.2990 R=7.6020 S=96.8161 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=0.7470 baseline=0.2690 R=2.7770 S=91.7409 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=1.1180 baseline=0.3020 R=3.7020 S=93.6741 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=1.1620 baseline=0.2810 R=4.1352 S=94.2990 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=1.1590 baseline=0.2890 R=4.0104 S=94.1320 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=2.7130 baseline=1.0230 R=2.6520 S=91.3853 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=5.5240 baseline=2.0400 R=2.7078 S=91.5479 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=5.5190 baseline=1.9990 R=2.7609 S=91.6968 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=5.5220 baseline=2.0090 R=2.7486 S=91.6629 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=1.1800 baseline=0.8060 R=1.4640 S=85.4144 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=2.3580 baseline=1.6350 R=1.4422 S=85.2263 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=2.3590 baseline=1.6310 R=1.4464 S=85.2625 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=2.3590 baseline=1.6320 R=1.4455 S=85.2548 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=1.7850 baseline=1.2290 R=1.4524 S=85.3149 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=3.5680 baseline=2.3780 R=1.5004 S=85.7177 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=3.5660 baseline=2.3790 R=1.4989 S=85.7057 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=3.5650 baseline=2.3740 R=1.5017 S=85.7280 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=15.2280 baseline=2.2570 R=6.7470 S=96.4270 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=26.6580 baseline=3.7600 R=7.0899 S=96.5940 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=28.2620 baseline=3.3750 R=8.3739 S=97.1011 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=27.9800 baseline=3.4090 R=8.2077 S=97.0441 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=22.9300 baseline=1.8350 R=12.4959 S=98.0386 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=37.5320 baseline=1.9120 R=19.6297 S=98.7424 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=36.9070 baseline=1.9250 R=19.1725 S=98.7128 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=37.5420 baseline=1.8090 R=20.7529 S=98.8097 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=1.0350 baseline=0.3920 R=2.6403 S=91.3504 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=2.0620 baseline=0.7410 R=2.7827 S=91.7566 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=2.0620 baseline=0.7420 R=2.7790 S=91.7464 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=2.0610 baseline=0.7420 R=2.7776 S=91.7427 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=1.2830 baseline=0.2240 R=5.7277 S=95.8178 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=1.5180 baseline=0.2310 R=6.5714 S=96.3351 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=1.5430 baseline=0.2330 R=6.6223 S=96.3622 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=1.5460 baseline=0.2220 R=6.9640 S=96.5345 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=40.2690 baseline=129.9900 R=3.2280 S=92.8120 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=41.1730 baseline=129.1590 R=3.1370 S=92.6188 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=43.1520 baseline=123.6130 R=2.8646 S=91.9733 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=45.4480 baseline=136.4770 R=3.0029 S=92.3146 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=89.9798
+[T/realtime_control] score=92.0835
+  pid: raw=140.5300 baseline=408.6570 R=2.9080 S=92.0835 status=ok
+[T/perception] score=92.0549
+  fast: raw=39.4870 baseline=110.6610 R=2.8025 S=91.8099 status=ok
+  icp: raw=1278.2200 baseline=3830.4500 R=2.9967 S=92.2999 status=ok
+[T/communication] score=80.0007
+  modbus: raw=9000.9380 baseline=9001.5660 R=1.0001 S=80.0011 status=ok
+  mqtt: raw=3002.9810 baseline=3003.0360 R=1.0000 S=80.0003 status=ok
+[T/monitoring] score=95.7802
+  cusum: raw=53.5180 baseline=219.2680 R=4.0971 S=94.2490 status=ok
+  ewma: raw=99.2640 baseline=898.1950 R=9.0485 S=97.3114 status=ok
+P=85.6869
+[P/static_power] power_data: raw=1393.6570 baseline=4553.7350 R=3.2675 S=92.8926 status=ok
+[P/cpu_power] power_data: raw=439.3150 baseline=3484.2950 R=7.9312 S=96.9442 status=ok
+[P/memory_power] power_data: raw=451.6170 baseline=8955.3600 R=19.8295 S=98.7550 status=ok
+[P/file_power] power_data: raw=2725.6880 baseline=804.9660 R=0.2953 S=54.1558 status=ok
+总分=79.5659
+
+===== 翼辉-龙芯 / SylixOS =====
+F: 无 F 数据，本次不出总分
+RT=90.0000 T=80.0000 P=80.0000 总分=不出总分
+
+===== 翼辉工控机 / SylixOS =====
+F=97.0589 source=functional
+F 备注: ES 完整 1555 条
+[F/内存] total=90 pass=83 fail=7 rate=92.22% weight=0.2500 contribution=23.0556
+[F/文件系统] total=74 pass=73 fail=1 rate=98.65% weight=0.2500 contribution=24.6622
+[F/网络] total=25 pass=25 fail=0 rate=100.00% weight=0.2500 contribution=25.0000
+[F/接口兼容性] total=1366 pass=1330 fail=36 rate=97.36% weight=0.2500 contribution=24.3411
+RT: base_rt=96.4455 sched=100.0000 RT=98.2227
+[RT/context_switch_latency] avg_us: raw=0.3430 baseline=2.0840 R=6.0758 S=96.0479 status=ok
+[RT/interrupt_latency] avg_us: raw=0.0630 baseline=1.0700 R=16.9841 S=98.5494 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=0.2680 baseline=2.6100 R=9.7388 S=97.4972 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=0.2540 baseline=2.4000 R=9.4488 S=97.4224 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=1.1790 baseline=6.6700 R=5.6573 S=95.7680 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=0.4510 baseline=4.2300 R=9.3792 S=97.4037 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=0.4800 baseline=4.6200 R=9.6250 S=97.4684 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=1.2490 baseline=6.4700 R=5.1801 S=95.3961 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=0.6620 baseline=1.1200 R=1.6918 S=87.1256 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=0.4580 baseline=4.3300 R=9.4541 S=97.4238 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=0.4800 baseline=4.6100 R=9.6042 S=97.4630 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=0.7900 baseline=1.0600 R=1.3418 S=84.2942 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=0.4100 baseline=1.8600 R=4.5366 S=94.7771 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=0.1320 baseline=1.1800 R=8.9394 S=97.2795 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=0.1610 baseline=1.5900 R=9.8758 S=97.5311 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.1250 baseline=1.1200 R=8.9600 S=97.2856 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=0.4000 baseline=2.1600 R=5.4000 S=95.5752 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=0.3760 baseline=1.8000 R=4.7872 S=95.0370 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.1360 baseline=1.2500 R=9.1912 S=97.3520 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=0.1260 baseline=1.1800 R=9.3651 S=97.3999 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=0.1030 baseline=0.7500 R=7.2816 S=96.6806 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=0.3930 baseline=2.0700 R=5.2672 S=95.4687 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=2.8340 baseline=0.2740 R=10.3431 S=97.6400 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=3.4680 baseline=0.2860 R=12.1259 S=97.9799 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=3.3670 baseline=0.2830 R=11.8975 S=97.9420 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=3.5490 baseline=0.5510 R=6.4410 S=96.2636 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=3.4870 baseline=0.5300 R=6.5792 S=96.3393 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=3.5830 baseline=0.2990 R=11.9833 S=97.9564 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=5.2960 baseline=0.2690 R=19.6877 S=98.7461 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=5.9950 baseline=0.3020 R=19.8510 S=98.7563 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=5.9840 baseline=0.2810 R=21.2954 S=98.8397 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=5.9740 baseline=0.2890 R=20.6713 S=98.8050 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=15.4440 baseline=1.0230 R=15.0968 S=98.3710 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=15.8850 baseline=2.0400 R=7.7868 S=96.8893 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=15.8850 baseline=1.9990 R=7.9465 S=96.9499 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=15.8850 baseline=2.0090 R=7.9069 S=96.9351 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=10.1500 baseline=0.8060 R=12.5931 S=98.0534 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=11.7680 baseline=1.6350 R=7.1976 S=96.6432 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=11.7730 baseline=1.6310 R=7.2183 S=96.6525 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=11.7660 baseline=1.6320 R=7.2096 S=96.6486 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=10.2310 baseline=1.2290 R=8.3247 S=97.0844 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=11.4360 baseline=2.3780 R=4.8091 S=95.0584 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=11.4370 baseline=2.3790 R=4.8075 S=95.0568 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=11.4360 baseline=2.3740 R=4.8172 S=95.0663 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=37.7370 baseline=2.2570 R=16.7200 S=98.5268 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=30.8790 baseline=3.7600 R=8.2125 S=97.0458 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=33.1050 baseline=3.3750 R=9.8089 S=97.5146 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=34.5050 baseline=3.4090 R=10.1217 S=97.5896 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=18.9810 baseline=1.8350 R=10.3439 S=97.6401 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=18.4120 baseline=1.9120 R=9.6297 S=97.4696 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=18.4260 baseline=1.9250 R=9.5719 S=97.4547 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=18.4190 baseline=1.8090 R=10.1819 S=97.6035 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=5.6470 baseline=0.3920 R=14.4056 S=98.2942 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=6.9070 baseline=0.7410 R=9.3212 S=97.3880 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=6.9230 baseline=0.7420 R=9.3302 S=97.3904 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=6.9330 baseline=0.7420 R=9.3437 S=97.3941 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=3.9980 baseline=0.2240 R=17.8482 S=98.6186 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=4.4340 baseline=0.2310 R=19.1948 S=98.7143 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=4.4330 baseline=0.2330 R=19.0258 S=98.7030 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=4.4280 baseline=0.2220 R=19.9459 S=98.7621 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=35.9710 baseline=129.9900 R=3.6137 S=93.5296 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=33.0620 baseline=129.1590 R=3.9066 S=93.9854 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=38.1680 baseline=123.6130 R=3.2387 S=92.8339 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=36.8950 baseline=136.4770 R=3.6991 S=93.6694 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=93.4216
+[T/realtime_control] score=98.5662
+  pid: raw=23.7790 baseline=408.6570 R=17.1856 S=98.5662 status=ok
+[T/perception] score=97.8544
+  fast: raw=9.2970 baseline=110.6610 R=11.9029 S=97.9429 status=ok
+  icp: raw=350.1080 baseline=3830.4500 R=10.9408 S=97.7660 status=ok
+[T/communication] score=80.0006
+  modbus: raw=9001.0170 baseline=9001.5660 R=1.0001 S=80.0010 status=ok
+  mqtt: raw=3002.9900 baseline=3003.0360 R=1.0000 S=80.0002 status=ok
+[T/monitoring] score=97.2650
+  cusum: raw=16.6200 baseline=219.2680 R=13.1930 S=98.1403 status=ok
+  ewma: raw=134.5650 baseline=898.1950 R=6.6748 S=96.3898 status=ok
+P=61.6405
+[P/static_power] power_data: raw=15176.1020 baseline=4553.7350 R=0.3001 S=54.5504 status=ok
+[P/cpu_power] power_data: raw=7059.1960 baseline=3484.2950 R=0.4936 S=66.3790 status=ok
+[P/memory_power] power_data: raw=8639.8690 baseline=8955.3600 R=1.0365 S=80.5677 status=ok
+[P/file_power] power_data: raw=3925.0920 baseline=804.9660 R=0.2051 S=45.0649 status=ok
+总分=92.4113
+
+===== 锐华-飞腾派（ReWorks 6.1.1 / ARM aarch64 / 4核@2000MHz） / rede =====
+F: 无 F 数据，本次不出总分
+RT=94.9963 T=91.7969 P=57.5133 总分=不出总分
+
+===== 锐华-香橙派（ReWorks 6.1.1 / RK3588 / 8核@2400MHz） / rede =====
+F=56.1954 source=functional_partial
+F 备注: ES 1086 条，缺失 469 条按 fail
+[F/内存] total=90 pass=5 fail=85 rate=5.56% weight=0.2500 contribution=1.3889
+[F/文件系统] total=74 pass=57 fail=17 rate=77.03% weight=0.2500 contribution=19.2568
+[F/网络] total=25 pass=21 fail=4 rate=84.00% weight=0.2500 contribution=21.0000
+[F/接口兼容性] total=1366 pass=795 fail=571 rate=58.20% weight=0.2500 contribution=14.5498
+RT: base_rt=89.5756 sched=100.0000 RT=94.7878
+[RT/context_switch_latency] avg_us: raw=0.9530 baseline=2.0840 R=2.1868 S=89.7406 status=ok
+[RT/interrupt_latency] avg_us: raw=0.5840 baseline=1.0700 R=1.8322 S=87.9934 status=ok
+[RT/scheduling_latency] mempool_alloc_immediate_us: raw=0.8330 baseline=2.6100 R=3.1333 S=92.6107 status=ok
+[RT/scheduling_latency] mempool_free_immediate_us: raw=0.8750 baseline=2.4000 R=2.7429 S=91.6468 status=ok
+[RT/scheduling_latency] mq_recv_high_prio_us: raw=1.7910 baseline=6.6700 R=3.7242 S=93.7094 status=ok
+[RT/scheduling_latency] mq_recv_immediate_us: raw=1.0410 baseline=4.2300 R=4.0634 S=94.2041 status=ok
+[RT/scheduling_latency] mq_recv_low_prio_us: raw=1.2910 baseline=4.6200 R=3.5786 S=93.4702 status=ok
+[RT/scheduling_latency] mq_recv_suspend_us: raw=1.7910 baseline=6.4700 R=3.6125 S=93.5275 status=ok
+[RT/scheduling_latency] mq_send_high_prio_us: raw=1.7080 baseline=1.1200 R=0.6557 S=72.3982 status=ok
+[RT/scheduling_latency] mq_send_immediate_us: raw=1.0000 baseline=4.3300 R=4.3300 S=94.5415 status=ok
+[RT/scheduling_latency] mq_send_low_prio_us: raw=1.1660 baseline=4.6100 R=3.9537 S=94.0528 status=ok
+[RT/scheduling_latency] mq_send_suspend_us: raw=1.7910 baseline=1.0600 R=0.5918 S=70.3034 status=ok
+[RT/scheduling_latency] mutex_release_high_prio_us: raw=1.6660 baseline=1.8600 R=1.1164 S=81.7044 status=ok
+[RT/scheduling_latency] mutex_release_immediate_us: raw=0.5410 baseline=1.1800 R=2.1811 S=89.7168 status=ok
+[RT/scheduling_latency] mutex_release_low_prio_us: raw=1.1250 baseline=1.5900 R=1.4133 S=84.9699 status=ok
+[RT/scheduling_latency] mutex_take_immediate_us: raw=0.5410 baseline=1.1200 R=2.0702 S=89.2253 status=ok
+[RT/scheduling_latency] mutex_take_suspend_us: raw=1.6250 baseline=2.1600 R=1.3292 S=84.1695 status=ok
+[RT/scheduling_latency] sem_release_high_prio_us: raw=1.2080 baseline=1.8000 R=1.4901 S=85.6327 status=ok
+[RT/scheduling_latency] sem_release_immediate_us: raw=0.8750 baseline=1.2500 R=1.4286 S=85.1064 status=ok
+[RT/scheduling_latency] sem_release_low_prio_us: raw=0.7500 baseline=1.1800 R=1.5733 S=86.2888 status=ok
+[RT/scheduling_latency] sem_take_immediate_us: raw=0.5000 baseline=0.7500 R=1.5000 S=85.7143 status=ok
+[RT/scheduling_latency] sem_take_suspend_us: raw=1.7080 baseline=2.0700 R=1.2119 S=82.8995 status=ok
+[RT/multicore_overhead] multi_core_core_comm_inter_core: raw=0.7820 baseline=0.2740 R=2.8540 S=91.9459 status=ok
+[RT/multicore_overhead] multi_core_core_comm_intra_core: raw=0.8290 baseline=0.2860 R=2.8986 S=92.0600 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c1: raw=0.7800 baseline=0.2830 R=2.7562 S=91.6838 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c2: raw=0.9050 baseline=0.5510 R=1.6425 S=86.7897 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c4: raw=0.8330 baseline=0.5300 R=1.5717 S=86.2765 status=ok
+[RT/multicore_overhead] multi_core_ipc_bandwidth_c8: raw=0.7090 baseline=0.2990 R=2.3712 S=90.4625 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c1: raw=0.7100 baseline=0.2690 R=2.6394 S=91.3477 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c2: raw=0.8610 baseline=0.3020 R=2.8510 S=91.9381 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c4: raw=1.4650 baseline=0.2810 R=5.2135 S=95.4242 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_cp_c8: raw=2.9280 baseline=0.2890 R=10.1315 S=97.5919 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c1: raw=2.6980 baseline=1.0230 R=2.6373 S=91.3415 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c2: raw=5.8140 baseline=2.0400 R=2.8500 S=91.9355 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c4: raw=10.4210 baseline=1.9990 R=5.2131 S=95.4238 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fcp_c8: raw=20.3550 baseline=2.0090 R=10.1319 S=97.5920 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c1: raw=2.1260 baseline=0.8060 R=2.6377 S=91.3426 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c2: raw=4.6600 baseline=1.6350 R=2.8502 S=91.9359 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c4: raw=8.5020 baseline=1.6310 R=5.2128 S=95.4236 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_frd_c8: raw=16.5360 baseline=1.6320 R=10.1324 S=97.5921 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c1: raw=3.2420 baseline=1.2290 R=2.6379 S=91.3432 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c2: raw=6.7780 baseline=2.3780 R=2.8503 S=91.9362 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c4: raw=12.4020 baseline=2.3790 R=5.2131 S=95.4239 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_fwr_c8: raw=24.0540 baseline=2.3740 R=10.1323 S=97.5920 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c1: raw=5.9530 baseline=2.2570 R=2.6376 S=91.3422 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c2: raw=10.7170 baseline=3.7600 R=2.8503 S=91.9362 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c4: raw=17.5940 baseline=3.3750 R=5.2130 S=95.4238 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memcpy_c8: raw=34.5400 baseline=3.4090 R=10.1320 S=97.5920 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c1: raw=4.8400 baseline=1.8350 R=2.6376 S=91.3423 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c2: raw=5.4500 baseline=1.9120 R=2.8504 S=91.9366 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c4: raw=10.0350 baseline=1.9250 R=5.2130 S=95.4237 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_memset_c8: raw=18.3290 baseline=1.8090 R=10.1321 S=97.5920 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c1: raw=1.0340 baseline=0.3920 R=2.6378 S=91.3428 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c2: raw=2.1120 baseline=0.7410 R=2.8502 S=91.9360 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c4: raw=3.8680 baseline=0.7420 R=5.2129 S=95.4237 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_rd_c8: raw=7.5180 baseline=0.7420 R=10.1321 S=97.5920 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c1: raw=0.5910 baseline=0.2240 R=2.6384 S=91.3447 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c2: raw=0.6580 baseline=0.2310 R=2.8485 S=91.9315 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c4: raw=1.2150 baseline=0.2330 R=5.2146 S=95.4251 status=ok
+[RT/multicore_overhead] multi_core_memory_bandwidth_wr_c8: raw=2.2490 baseline=0.2220 R=10.1306 S=97.5917 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c1: raw=24.7940 baseline=129.9900 R=5.2428 S=95.4486 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c2: raw=30.2810 baseline=129.1590 R=4.2653 S=94.4633 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c4: raw=62.4450 baseline=123.6130 R=1.9796 S=88.7870 status=ok
+[RT/multicore_overhead] multi_core_task_latency_c8: raw=57.0820 baseline=136.4770 R=2.3909 S=90.5335 status=ok
+[RT/schedulability] average_mr=0.0000 S=100.0000
+T=87.1461
+[T/realtime_control] score=85.6441
+  pid: raw=274.0000 baseline=408.6570 R=1.4914 S=85.6441 status=ok
+[T/perception] score=85.7405
+  fast: raw=97.0000 baseline=110.6610 R=1.1408 S=82.0252 status=ok
+  icp: raw=1806.0000 baseline=3830.4500 R=2.1210 S=89.4557 status=ok
+[T/communication] score=89.3320
+  modbus: raw=9000.0000 baseline=9001.5660 R=1.0002 S=80.0028 status=ok
+  mqtt: raw=163.0000 baseline=3003.0360 R=18.4235 S=98.6612 status=ok
+[T/monitoring] score=87.8678
+  cusum: raw=103.0000 baseline=219.2680 R=2.1288 S=89.4906 status=ok
+  ewma: raw=573.0000 baseline=898.1950 R=1.5675 S=86.2451 status=ok
+P=83.5072
+[P/static_power] power_data: raw=1664.5390 baseline=4553.7350 R=2.7357 S=91.6268 status=ok
+[P/cpu_power] power_data: raw=3010.2220 baseline=3484.2950 R=1.1575 S=82.2379 status=ok
+[P/memory_power] power_data: raw=2959.5620 baseline=8955.3600 R=3.0259 S=92.3685 status=ok
+[P/file_power] power_data: raw=1529.5090 baseline=804.9660 R=0.5263 S=67.7956 status=ok
+总分=82.8846
+
+===== 锐华-龙芯派（ReWorks 6.1.1 / LoongArch / 2核@1000MHz） / rede =====
+F: 无 F 数据，本次不出总分
+RT=90.9459 T=85.4174 P=79.5380 总分=不出总分

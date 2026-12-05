@@ -15,22 +15,21 @@
     "ssot": "翼辉_龙芯",
     "os_name": "SylixOS",
     "device": "192.168.137.207",
-    "history_id": 50547,
-    "doc_count": 1555,
-    "status": "complete",
-    "note": "ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认",
-    "f_score": 95.4288
+    "history_id": null,
+    "doc_count": 0,
+    "status": "no_match",
+    "note": "ES arch=mips64/cpu=2K1000，与 LS2K1000LA/loongarch64 不匹配，不出总分"
   },
   {
     "board": "翼辉-飞腾",
     "ssot": "翼辉_飞腾",
     "os_name": "SylixOS",
     "device": "192.168.137.204",
-    "history_id": 50555,
-    "doc_count": 1553,
+    "history_id": 47658,
+    "doc_count": 160,
     "status": "partial",
-    "note": "ES 仅 1553 条，数据异常；缺失 2 条按 fail",
-    "f_score": 7.9351
+    "note": "数据异常，待补",
+    "f_score": 32.1906
   },
   {
     "board": "翼辉-香橙派",
@@ -40,7 +39,7 @@
     "history_id": 36229,
     "doc_count": 160,
     "status": "partial",
-    "note": "完整批待补；当前仅有 160 条/批，缺失按 fail",
+    "note": "完整批待补",
     "f_score": 31.1723
   },
   {
@@ -51,7 +50,7 @@
     "history_id": 47677,
     "doc_count": 1552,
     "status": "partial",
-    "note": "ES 1552 条，缺失 3 条按 fail",
+    "note": "",
     "f_score": 98.2001
   },
   {
@@ -62,7 +61,7 @@
     "history_id": 47673,
     "doc_count": 1521,
     "status": "partial",
-    "note": "ES 1521 条，缺失 34 条按 fail",
+    "note": "",
     "f_score": 75.5002
   },
   {
@@ -73,7 +72,7 @@
     "history_id": 47676,
     "doc_count": 1086,
     "status": "partial",
-    "note": "ES 1086 条，缺失 469 条按 fail",
+    "note": "",
     "f_score": 56.1954
   },
   {
@@ -84,7 +83,7 @@
     "history_id": 47675,
     "doc_count": 1040,
     "status": "partial",
-    "note": "ES 1040 条，缺失 515 条按 fail",
+    "note": "",
     "f_score": 26.6046
   },
   {
@@ -95,8 +94,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "东土-工控机",
@@ -106,8 +104,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "东土-飞腾",
@@ -117,8 +114,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "锐华-飞腾",
@@ -128,8 +124,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "锐华-龙芯",
@@ -139,8 +134,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "OneOS-飞腾",
@@ -150,8 +144,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "OneOS-香橙派",
@@ -161,8 +154,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "OneOS-龙芯",
@@ -172,8 +164,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "RTT-飞腾",
@@ -183,8 +174,7 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   },
   {
     "board": "欧拉-飞腾",
@@ -194,7 +184,6 @@
     "history_id": null,
     "doc_count": 0,
     "status": "missing",
-    "note": "",
-    "f_score": 0.0
+    "note": ""
   }
 ]

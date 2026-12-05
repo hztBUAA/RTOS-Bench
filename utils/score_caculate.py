@@ -1109,7 +1109,8 @@ def export_results(board_model: str, os_name: str, arch: str,
 
     def get_raw_items(category, sub_category):
         rows = conn.execute("""
-        SELECT item_key, raw_value, raw_unit, R_value, item_score, norm_pending, status
+        SELECT item_key, raw_value, raw_unit, baseline_value, R_value,
+               item_score, norm_pending, status
         FROM raw_records
         WHERE board_model=? AND os_name=? AND arch=?
           AND category=? AND sub_category=?
@@ -1117,6 +1118,7 @@ def export_results(board_model: str, os_name: str, arch: str,
         """, (board_model, os_name, arch, category, sub_category)).fetchall()
         return {r["item_key"]: {
             "raw": r["raw_value"], "unit": r["raw_unit"],
+            "baseline": r["baseline_value"],
             "R": r["R_value"],
             "score": r["item_score"],
             "norm_pending": bool(r["norm_pending"]),

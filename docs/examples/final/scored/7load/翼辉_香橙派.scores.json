@@ -28,7 +28,7 @@
     "score": 31.1723,
     "source": "functional_partial",
     "status": "partial",
-    "note": "完整批待补；当前仅有 160 条/批，缺失按 fail",
+    "note": "ES 160 条，缺失 1395 条按 fail；完整批待补",
     "device": "192.168.137.201",
     "history_id": 36229,
     "total": 1555,
