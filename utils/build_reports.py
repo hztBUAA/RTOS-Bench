@@ -62,8 +62,10 @@ def _pct(v):
     return "—" if v is None else f"{v * 100:.2f}%"
 
 
-def build_narrative(data, score):
+def build_narrative(data, score, function_meta=None):
     env = data["env"]
+    f_meta = function_meta or {}
+    f_source = f_meta.get("source")
     board = env["board"]
     rt = data["modules"]["test-realtime"]
     sc = data["modules"]["test-schedule"]
@@ -85,9 +87,26 @@ def build_narrative(data, score):
         blocks.append(("p", f"被测系统为 {env.get('os_name')} {detail}。"))
 
     blocks.append(("h2", "（1）基础能力测试"))
-    blocks.append(("p", "基础能力主要考察操作系统的内存访问、文件系统读写、网络通信及POSIX接口兼容性，"
-                        "包括内存带宽、内存延迟、小文件IOPS、大文件IOPS、网络带宽、网络延迟和接口兼容性共7项指标。"
-                        "目前该部分暂无实测数据，评分按占位值60分计。"))
+    if f_source in ("functional", "functional_partial"):
+        f_text = ("基础能力采用阿里 rtos_func_v1 的 POSIX 接口用例通过率。"
+                  "13 类用例归并为内存、文件系统、网络、接口兼容性 4 大类，"
+                  "每类按 pass/total 计算通过率，F 为 4 类通过率的等权平均。")
+        if f_source == "functional_partial":
+            f_text += "本批数据不完整，缺失用例按 fail 计入。"
+        blocks.append(("p", f_text))
+        groups = f_meta.get("groups") or {}
+        if groups:
+            parts = []
+            for group_key in ("memory", "filesystem", "network", "interface"):
+                group = groups.get(group_key) or {}
+                rate = group.get("pass_rate")
+                parts.append(
+                    f"{group.get('label', group_key)} {group.get('pass')}/{group.get('total')}"
+                    f"（{rate * 100:.2f}%）" if rate is not None else group.get("label", group_key)
+                )
+            blocks.append(("p", "基础功能四类通过率：" + "；".join(parts) + "。"))
+    else:
+        blocks.append(("p", "该板卡无 F 数据，本次不出总分。"))
 
     blocks.append(("h2", "（2）典型负载性能测试"))
     parts = []
@@ -157,8 +176,12 @@ def build_narrative(data, score):
                         "实时性能30%和功耗10%的权重计算综合得分。"))
     blocks.append(("p", "评分公式：总分 = 0.2×F + 0.3×RT + 0.4×T + 0.1×P。"))
     cats = score["categories"]
-    blocks.append(("li", f"1) 基础能力（权重20%，F）：{score['F']:.2f} 分。该分数为占位值，"
-                         "后续需结合内存、文件系统、网络和POSIX接口兼容性测试结果确定。"))
+    if score.get("F") is None:
+        blocks.append(("li", "1) 基础能力（权重20%，F）：无 F 数据，本次不出总分。"))
+    elif f_source == "functional_partial":
+        blocks.append(("li", f"1) 基础能力（权重20%，F）：{score['F']:.2f} 分。部分用例缺失按 fail。"))
+    else:
+        blocks.append(("li", f"1) 基础能力（权重20%，F）：{score['F']:.2f} 分。"))
     blocks.append(("li",
         f"2) 典型负载性能（权重40%，T = (控制+感知+通信+运维)/4）："
         f"实时控制类 {_fmt(cats['realtime_control'], 2)} 分，"
@@ -172,10 +195,13 @@ def build_narrative(data, score):
         f"可调度性能 {_fmt(score['sched'], 2)} 分，两部分各占50%，"
         f"实时性能总得分 {_fmt(score['RT'], 2)} 分。"))
     blocks.append(("li", f"4) 功耗（权重10%，P = 四项工况均值）：综合得分 {_fmt(score['P'], 2)} 分。"))
-    blocks.append(("p",
-        f"最终按 0.2×{score['F']:.2f} + 0.3×{_fmt(score['RT'], 2)} + "
-        f"0.4×{_fmt(score['T'], 2)} + 0.1×{_fmt(score['P'], 2)} 计算，"
-        f"{board}的综合评分为 {_fmt(score['total'], 2)} 分。"))
+    if score.get("total") is None:
+        blocks.append(("p", "该板卡无 F 数据，本次不出总分。"))
+    else:
+        blocks.append(("p",
+            f"最终按 0.2×{_fmt(score['F'], 2)} + 0.3×{_fmt(score['RT'], 2)} + "
+            f"0.4×{_fmt(score['T'], 2)} + 0.1×{_fmt(score['P'], 2)} 计算，"
+            f"{board}的综合评分为 {_fmt(score['total'], 2)} 分。"))
     blocks.append(("p", "说明：子项得分采用绝对饱和曲线 S = 100×R/(a+R)，a=0.25，基准固定为 SylixOS @ LS2K1000LA；"
                         "调度得分为 100×(1−平均截止时间错失率)，不参与该曲线。"))
     return blocks

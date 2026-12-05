@@ -55,26 +55,23 @@ BOARD_MAP = [
      "ssot": "翼辉工控机", "board_model": "MIC-7700", "arch": "x86_64"},
     {"os_name": "SylixOS", "device": "192.168.137.207", "board": "翼辉-龙芯",
      "ssot": "翼辉_龙芯", "board_model": "LS2K1000LA", "arch": "loongarch64",
-     "note": "ES arch=mips64/cpu=2K1000；暂按 LS2K1000LA 归口，待水中央确认"},
+     "no_match": True,
+     "note": "ES arch=mips64/cpu=2K1000，与 LS2K1000LA/loongarch64 不匹配，不出总分"},
     {"os_name": "SylixOS", "device": "192.168.137.204", "board": "翼辉-飞腾",
      "ssot": "翼辉_飞腾", "board_model": "Phytium-Pi", "arch": "aarch64",
-     "note": "ES 仅 1553 条，数据异常；缺失 2 条按 fail"},
+     "note": "数据异常，待补"},
     {"os_name": "SylixOS", "device": "192.168.137.201", "board": "翼辉-香橙派",
      "ssot": "翼辉_香橙派", "board_model": "Orange-Pi5", "arch": "aarch64",
-     "note": "完整批待补；当前仅有 160 条/批，缺失按 fail"},
+     "note": "完整批待补"},
     {"os_name": "openEuler", "device": "192.168.137.113", "board": "欧拉-香橙派",
-     "ssot": "openEuler_香橙派", "board_model": "Orange-Pi5", "arch": "aarch64",
-     "note": "ES 1552 条，缺失 3 条按 fail"},
+     "ssot": "openEuler_香橙派", "board_model": "Orange-Pi5", "arch": "aarch64"},
     {"os_name": "OneOS", "device": "192.168.137.211", "board": "OneOS-哪吒",
-     "ssot": "OneOS_哪吒", "board_model": "DH-1", "arch": "riscv64",
-     "note": "ES 1521 条，缺失 34 条按 fail"},
+     "ssot": "OneOS_哪吒", "board_model": "DH-1", "arch": "riscv64"},
     {"os_name": "ReWorks", "device": "192.168.137.212", "board": "锐华-香橙派",
      "ssot": "锐华_香橙派_ReWorks_6_1_1_RK3588_8核_2400MHz_",
-     "board_model": "Orange-Pi5", "arch": "aarch64",
-     "note": "ES 1086 条，缺失 469 条按 fail"},
+     "board_model": "Orange-Pi5", "arch": "aarch64"},
     {"os_name": "Intewell", "device": "192.168.137.60", "board": "东土-香橙派",
-     "ssot": "东土_香橙派", "board_model": "Orange-Pi5", "arch": "aarch64",
-     "note": "ES 1040 条，缺失 515 条按 fail"},
+     "ssot": "东土_香橙派", "board_model": "Orange-Pi5", "arch": "aarch64"},
 
     {"os_name": "SylixOS", "device": None, "no_data": True, "board": "翼辉-哪吒",
      "ssot": "翼辉_哪吒", "board_model": "DH-1", "arch": "riscv64"},
@@ -237,6 +234,12 @@ def write_functional(out_dir, info, device, history_id, doc_count, pass_counts, 
         }
     total = sum(CATEGORY_TOTALS.values())
     passed = sum(item["pass"] for item in categories.values())
+    if status == "complete":
+        note = "ES 完整 1555 条"
+    else:
+        note = f"ES {doc_count} 条，缺失 {total - doc_count} 条按 fail"
+    if info.get("note"):
+        note += "；" + info["note"]
     functional = {
         "schema": "rtbench.functional.v1",
         "board": info["board"],
@@ -254,7 +257,7 @@ def write_functional(out_dir, info, device, history_id, doc_count, pass_counts, 
         "categories": categories,
         "source": "rtos_func_v1",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "note": info.get("note", ""),
+        "note": note,
     }
     functional["groups"] = compute_groups(functional)
     functional["f_score"] = compute_f(functional)
@@ -299,10 +302,14 @@ def main():
             "note": info.get("note", ""),
         }
         if info.get("no_data"):
-            functional = write_functional(out_dir, info, None, None, 0, {}, "missing")
-            entry["f_score"] = functional["f_score"]
+            entry["status"] = "missing"
             coverage.append(entry)
-            print(f"{info['board']}: no ES data -> F=0")
+            print(f"{info['board']}: no ES data -> 不出总分")
+            continue
+        if info.get("no_match"):
+            entry["status"] = "no_match"
+            coverage.append(entry)
+            print(f"{info['board']}: board mismatch -> 不出总分")
             continue
 
         os_name = info["os_name"]
@@ -310,10 +317,9 @@ def main():
         try:
             histories = client.history_buckets(os_name, device)
             if not histories:
-                functional = write_functional(out_dir, info, device, None, 0, {}, "missing")
-                entry["f_score"] = functional["f_score"]
+                entry["status"] = "missing"
                 coverage.append(entry)
-                print(f"{info['board']}: no history -> F=0")
+                print(f"{info['board']}: no history -> 不出总分")
                 continue
 
             chosen = max(histories, key=lambda h: (h["doc_count"], h["key"]))

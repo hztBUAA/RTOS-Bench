@@ -80,8 +80,8 @@
     }
   },
   "source": "rtos_func_v1",
-  "generated_at": "2026-12-04T17:57:31",
-  "note": "",
+  "generated_at": "2026-12-05T14:17:34",
+  "note": "ES 完整 1555 条",
   "groups": {
     "memory": {
       "label": "内存",

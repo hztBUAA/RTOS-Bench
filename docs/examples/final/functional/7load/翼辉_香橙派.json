@@ -80,8 +80,8 @@
     }
   },
   "source": "rtos_func_v1",
-  "generated_at": "2026-12-04T17:57:31",
-  "note": "完整批待补；当前仅有 160 条/批，缺失按 fail",
+  "generated_at": "2026-12-05T14:17:34",
+  "note": "ES 160 条，缺失 1395 条按 fail；完整批待补",
   "groups": {
     "memory": {
       "label": "内存",

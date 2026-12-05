@@ -80,7 +80,7 @@
     }
   },
   "source": "rtos_func_v1",
-  "generated_at": "2026-12-04T17:57:31",
+  "generated_at": "2026-12-05T14:17:35",
   "note": "ES 1552 条，缺失 3 条按 fail",
   "groups": {
     "memory": {
