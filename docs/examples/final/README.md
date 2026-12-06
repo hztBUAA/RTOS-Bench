@@ -49,6 +49,12 @@ SSOT（测量值） ──读──▶ 算分脚本 ──写──▶ scored（
 ## 一条命令
 
 ```bash
+python3 tools/pipeline.py
+```
+
+默认路径就是 7 负载。需要覆盖时再显式传参：
+
+```bash
 python3 tools/pipeline.py \
   --version 7load \
   --ssot   docs/examples/final/ssot/7load \
@@ -60,8 +66,9 @@ python3 tools/pipeline.py \
 
 - `scored/7load/*.scores.json`
 - `outputs/7load/scores.csv`
+- `outputs/7load/score.log`
 - `outputs/7load/reports/*.md`、`*.docx`
-- `outputs/7load/display_7load.xlsx`（含 `基准测试结果`、`单核和多核实时性能结果`、`分数表` 三个页签）
+- `outputs/7load/display_7load.xlsx`（含 `基准测试结果`、`单核和多核实时性能结果`、`分数表`、`基础功能` 四个页签）
 
 9 负载已下线。当前只维护 7 负载。
 

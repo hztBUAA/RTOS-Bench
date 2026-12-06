@@ -2,6 +2,9 @@
 """一条命令：SSOT → 算分 → 分数层 → 报告 + Excel。
 
 用法：
+  python3 tools/pipeline.py
+
+默认就是 7 负载路径。需要覆盖时再显式传参：
   python3 tools/pipeline.py --version 7load \
       --ssot docs/examples/final/ssot/7load \
       --scored docs/examples/final/scored/7load \
@@ -159,10 +162,10 @@ def build_detail_section(board, os_name, result, scores, function_meta):
 
 def main():
     ap = argparse.ArgumentParser(description="SSOT 算分与产物生成")
-    ap.add_argument("--version", required=True)
-    ap.add_argument("--ssot", required=True)
-    ap.add_argument("--scored", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--version", default="7load")
+    ap.add_argument("--ssot", default="docs/examples/final/ssot/7load")
+    ap.add_argument("--scored", default="docs/examples/final/scored/7load")
+    ap.add_argument("--out", default="docs/examples/final/outputs/7load")
     ap.add_argument(
         "--functional",
         default=os.path.join(ROOT, "docs/examples/final/functional/7load"),
